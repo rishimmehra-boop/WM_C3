@@ -1,0 +1,1279 @@
+<title>Scientific Wealth Management Companion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a private-bank "vault" hero with a live guilloché engraving, then a sticky ledger-tab nav that switches between study rooms. */
+:root{
+  --paper:#F2F5F3; --card:#FFFFFF; --ink:#10231C; --muted:#56685F; --line:#D2DCD6; --soft:#E6EEEA;
+  --vault:#0E3A2D; --vault-2:#0A2C22; --on-vault:#EEF4F0; --on-vault-muted:#A9C2B6;
+  --brass:#A9741F; --brass-ink:#7A520F; --brass-soft:#F3E7CF;
+  --ok:#2C7A4B; --ok-soft:#DDF0E3; --warn:#A8690F; --warn-soft:#F8EBCF; --bad:#B23A3A; --bad-soft:#F7DEDC; --info:#2D5F86; --info-soft:#DDE9F3;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1411; --card:#111D19; --ink:#E4EDE8; --muted:#93A69D; --line:#22352D; --soft:#16251F;
+  --vault:#0B3226; --vault-2:#07241B; --on-vault:#EEF4F0; --on-vault-muted:#A0BBAE;
+  --brass:#D9A84E; --brass-ink:#E8C27A; --brass-soft:#2E2512;
+  --ok:#5BBF83; --ok-soft:#14301F; --warn:#E0A64A; --warn-soft:#33270F; --bad:#EE7B73; --bad-soft:#3A1816; --info:#7DB2DC; --info-soft:#132838;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--vault-2)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:4px}
+a{color:var(--brass-ink)}
+
+/* HERO */
+.hero{background:radial-gradient(120% 140% at 85% 10%,var(--vault) 0%,var(--vault-2) 70%);color:var(--on-vault);position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero .wrap{position:relative;padding-block:44px 34px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.hero .eyebrow{color:#E2B762}
+.book{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.2vw,58px);letter-spacing:-.02em;line-height:1.02;margin-top:10px}
+.book span{display:block;color:#E2B762;font-weight:500}
+.chap{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.chap .n{font-family:var(--f-display);font-weight:800;font-size:44px;line-height:1;color:var(--vault-2);background:#E2B762;width:64px;height:64px;display:grid;place-items:center;border-radius:50%}
+.chap h2{font-size:22px;font-weight:700}
+.chap p{color:var(--on-vault-muted);font-size:14px}
+.hero-card{background:rgba(5,25,18,.55);border:1px solid rgba(226,183,98,.35);border-radius:14px;padding:18px;backdrop-filter:blur(6px)}
+.hero-card .row{display:flex;align-items:center;gap:16px}
+.ring{width:84px;height:84px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:rgba(255,255,255,.12)}
+.ring .fg{stroke:#E2B762;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring text{fill:var(--on-vault);font-family:var(--f-mono);font-size:18px}
+.hero-card small{color:var(--on-vault-muted);display:block}
+.hero-card .k{font-family:var(--f-display);font-size:18px;font-weight:700}
+.ai-pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--on-vault)}
+.dot{width:8px;height:8px;border-radius:50%;background:#E2B762}
+.dot.on{background:#6FD39A;box-shadow:0 0 0 4px rgba(111,211,154,.2)}
+.dot.off{background:#C9A4A0}
+.targets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.targets span{font-size:12.5px;border:1px solid rgba(226,183,98,.4);color:var(--on-vault);padding:4px 10px;border-radius:99px}
+
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--vault-2);border-bottom:1px solid rgba(226,183,98,.25)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--on-vault-muted);font-size:14px;font-weight:500;padding:13px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--on-vault)}
+.nav a[aria-current="page"]{color:#fff;border-bottom-color:#E2B762}
+.nav a .t{font-family:var(--f-mono);font-size:11px;color:#E2B762;margin-right:6px}
+
+main .wrap{padding-block:34px 70px}
+.view{display:grid;gap:26px}
+.vhead{display:grid;gap:8px;max-width:760px}
+.vhead h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+.vhead p{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--brass)}
+.btn.primary{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+.btn.primary:hover{background:var(--vault-2)}
+.btn.brass{background:var(--brass);color:#fff;border-color:var(--brass)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--brass);color:var(--brass-ink)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;background:var(--soft);color:var(--muted)}
+
+/* OVERVIEW */
+.dims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.dim{padding:22px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;position:relative}
+.dim:last-child{border-right:0}
+.dim:hover{background:var(--soft)}
+.dim .step{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+.dim h3{font-size:20px}
+.dim ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.dim .bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
+.dim .bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .5s}
+.flow-arrow{position:absolute;right:-11px;top:26px;width:20px;height:20px;background:var(--card);border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--brass-ink);z-index:1}
+.kyc-vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.kyc-vs div{padding:18px}
+.kyc-vs div:first-child{background:var(--soft)}
+.kyc-vs div:last-child{background:var(--brass-soft)}
+.kyc-vs h4{font-size:16px;margin-bottom:6px}
+.quote{font-family:var(--f-display);font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.3;border-left:4px solid var(--brass);padding-left:18px}
+.quote small{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-top:8px}
+
+/* LEARN */
+.learn{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);display:grid;gap:2px;font-size:13.5px;max-height:calc(100vh - 90px);overflow:auto}
+.toc a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:6px;display:flex;gap:8px;align-items:baseline}
+.toc a:hover{background:var(--soft);color:var(--ink)}
+.toc a.d{color:var(--ink);font-weight:600;margin-top:8px}
+.toc a .ck{margin-left:auto;color:var(--ok);font-size:12px}
+.toc a .mono{font-size:11.5px;color:var(--brass-ink)}
+.sec{scroll-margin-top:80px;display:grid;gap:12px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.sec + .sec{padding-top:26px}
+.sec .h{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.sec .h .mono{color:var(--brass-ink);font-size:13px}
+.sec h3{font-size:23px}
+.sec.dimhead h3{font-size:30px;font-weight:800}
+.prose{display:grid;gap:10px;max-width:72ch}
+.prose ul,.prose ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.formula{font-family:var(--f-mono);background:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;display:inline-block;font-size:14px}
+.callout{background:var(--brass-soft);border-radius:8px;padding:12px 14px;font-size:14.5px}
+.illus{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--card);display:grid;gap:6px;font-size:14.5px}
+.illus b.t{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-ink)}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.done-btn[aria-pressed="true"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+
+/* REPORT CARD */
+.rc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.form{display:grid;gap:12px}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;color:var(--muted)}
+.field input,.field select{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:8px 10px;font-family:var(--f-mono);font-size:14px;width:100%}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sheet-head h3{font-size:20px}
+.gpa{display:flex;gap:6px}
+.gpa span{font-family:var(--f-mono);font-size:12px;padding:3px 8px;border-radius:5px}
+.subj{display:grid;grid-template-columns:minmax(0,1.3fr) 120px minmax(0,1fr) 120px;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:center}
+.subj:last-child{border-bottom:0}
+.subj h4{font-size:16px}
+.subj .what{font-size:12.5px;color:var(--muted)}
+.subj .val{font-family:var(--f-mono);font-size:20px;font-weight:500}
+.subj .rng{font-size:12.5px;color:var(--muted)}
+.gauge{height:6px;border-radius:6px;background:var(--soft);position:relative;margin-top:6px;overflow:hidden}
+.gauge i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.grade{justify-self:start;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:4px 10px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.g-ok{background:var(--ok-soft);color:var(--ok)}.g-warn{background:var(--warn-soft);color:var(--warn)}.g-bad{background:var(--bad-soft);color:var(--bad)}.g-info{background:var(--info-soft);color:var(--info)}
+.fill-ok{background:var(--ok)}.fill-warn{background:var(--warn)}.fill-bad{background:var(--bad)}
+.plan{display:grid;gap:10px;padding:18px 20px;border-top:1px solid var(--line)}
+.plan ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.surplus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:12px 14px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat b{font-family:var(--f-mono);font-size:20px;font-weight:500}
+
+/* RECKONER */
+.heat{border-collapse:separate;border-spacing:2px;font-family:var(--f-mono);font-size:12.5px;width:auto}
+.heat th,.heat td{border:0;padding:6px 7px;text-align:center;border-radius:4px}
+.heat th{background:transparent;color:var(--muted);font-weight:500}
+.heat td{cursor:pointer;color:var(--ink)}
+.heat td.sel{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}
+.heat td.hl{box-shadow:inset 0 0 0 1px var(--brass)}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+
+/* MATRICES */
+.om{border-collapse:separate;border-spacing:3px;width:auto}
+.om th,.om td{border:0;border-radius:6px;text-align:center;padding:0}
+.om th{background:transparent;font-size:12.5px;color:var(--muted);padding:6px}
+.om td button{width:74px;height:58px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer;font-family:var(--f-display);font-size:18px;font-weight:700;position:relative}
+.om td button sub{font-family:var(--f-mono);font-size:11px;font-weight:400;color:var(--muted)}
+.om td button:hover,.om td button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.om td button.diag{background:var(--soft)}
+.tpm{display:grid;grid-template-columns:90px repeat(3,minmax(0,1fr));gap:6px}
+.tpm .hd{font-size:12.5px;color:var(--muted);display:grid;place-items:center;text-align:center}
+.tpm button{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:12px 8px;cursor:pointer;display:grid;gap:2px;text-align:center}
+.tpm button b{font-family:var(--f-display);font-size:18px}
+.tpm button small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.tpm button.sel{border-color:var(--brass);background:var(--brass-soft)}
+.goal-list{display:grid;gap:8px}
+.goal{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:10px;align-items:center;background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.goal .o{font-family:var(--f-mono);font-size:12px;color:var(--brass-ink)}
+
+/* RISK */
+.risk-band{display:grid;grid-template-columns:24fr 24fr 24fr 48fr;border-radius:8px;overflow:hidden;font-size:12.5px;text-align:center}
+.risk-band div{padding:10px 4px;color:#fff}
+.slider{width:100%;accent-color:var(--brass)}
+
+/* PRACTICE */
+.mcq{display:grid;gap:10px}
+.mcq .q{font-weight:600}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14.5px}
+.opt .l{font-family:var(--f-mono);color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--brass)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.expl{font-size:14px;color:var(--muted);border-left:3px solid var(--brass);padding-left:12px}
+.score-strip{display:flex;gap:4px;flex-wrap:wrap}
+.score-strip i{width:22px;height:8px;border-radius:3px;background:var(--soft)}
+.score-strip i.r{background:var(--ok)}.score-strip i.w{background:var(--bad)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px;resize:vertical}
+
+/* TUTOR */
+.tutor{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(72vh,720px);min-height:460px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chat-head b{font-family:var(--f-display);font-size:17px}
+.log{overflow-y:auto;padding:16px;display:grid;gap:14px;align-content:start}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:14.8px;display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.msg.me{justify-self:end;background:var(--vault);color:var(--on-vault);border-bottom-right-radius:3px}
+.msg.ai{justify-self:start;background:var(--soft);border-bottom-left-radius:3px}
+.msg.sys{justify-self:stretch;max-width:none;background:var(--brass-soft);font-size:14px}
+.msg ul,.msg ol{margin:0;padding-left:20px}
+.msg code{font-family:var(--f-mono);font-size:13px;background:rgba(127,127,127,.15);padding:1px 4px;border-radius:4px}
+.msg .src{font-size:12px;color:var(--muted)}
+.composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.composer textarea{min-height:44px;height:44px;flex:1}
+.side{display:grid;gap:14px}
+.side h4{font-size:15px;margin-bottom:8px}
+.mode{display:grid;gap:6px}
+.mode label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.thinking{display:inline-flex;gap:4px}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{opacity:.25}50%{opacity:1}}
+.foot{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:8px;font-size:14px;z-index:20}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .dims{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dim:nth-child(2){border-right:0}.dim:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow-arrow{display:none}
+  .learn,.rc,.rk,.tutor{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dims,.grid2,.grid3,.grid4,.kyc-vs,.surplus{grid-template-columns:1fr}
+  .dim{border-right:0;border-bottom:1px solid var(--line)}
+  .subj{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .subj .rngcol{grid-column:1/-1}
+  .toc{grid-template-columns:1fr}
+  .om td button{width:52px;height:46px;font-size:15px}
+  .tpm{grid-template-columns:64px repeat(3,minmax(0,1fr))}
+  .msg{max-width:96%}
+}
+</style>
+<style>
+/* Chapter 5 additions: asset map, deposit lab, bond lab, alternatives lab */
+.view > *,.grid2 > *{min-width:0}
+.grade.wrap{white-space:normal}
+.amap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.chart svg{width:100%;height:auto;display:block}
+.chart .ax{stroke:var(--line);stroke-width:1}
+.chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.chart text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.chart .pt{cursor:pointer}
+.chart .pt circle{stroke:var(--card);stroke-width:2}
+.chart .pt text{font-family:var(--f-body);font-size:10.5px;fill:var(--ink);pointer-events:none}
+.chart .pt.sel circle{stroke:var(--ink);stroke-width:2.5}
+.chart .pt.dim{opacity:.22}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.prof{display:grid;gap:10px}
+.prof dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.prof dt{color:var(--muted)}
+.prof dd{margin:0;font-weight:500}
+.lev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--paper)}
+.seg button{flex:1 1 auto;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault)}
+.fitlist{display:grid;gap:6px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+.fit small{display:block;color:var(--muted);font-size:12.5px}
+.sortable th{cursor:pointer;user-select:none;white-space:nowrap}
+.sortable th:hover{color:var(--brass-ink)}
+.sortable tr.hl td{background:var(--brass-soft)}
+.lvl{display:inline-block;font-family:var(--f-mono);font-size:11.5px;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .stat b{font-size:22px}
+.vs .stat.win{outline:2px solid var(--ok);outline-offset:-2px}
+.growth svg{width:100%;height:auto}
+.growth text{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.po-filter{display:flex;gap:6px;flex-wrap:wrap}
+.po-filter button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer}
+.po-filter button[aria-pressed="true"]{background:var(--vault);color:var(--on-vault);border-color:var(--vault)}
+tr[hidden]{display:none!important}
+.risks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.risk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.risk .mono{font-size:11px;color:var(--brass-ink)}
+.risk b{font-family:var(--f-display);font-size:15px}
+.risk p{font-size:13px;color:var(--muted)}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.range{display:grid;gap:4px}
+.range label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.range label b{font-family:var(--f-mono);color:var(--ink);font-weight:500}
+.classes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cls{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}
+.cls h4{font-size:15px}
+.cls .mono{font-size:11px;color:var(--brass-ink)}
+.cls ul{margin:0;padding-left:16px;font-size:13px;display:grid;gap:3px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step{background:var(--card);padding:12px;border-right:1px solid var(--line);display:grid;gap:4px;align-content:start;cursor:pointer;text-align:left;border-top:0;border-bottom:0;border-left:0}
+.step:last-child{border-right:0}
+.step .mono{font-size:11px;color:var(--brass-ink)}
+.step b{font-family:var(--f-display);font-size:14px}
+.step.on{background:var(--brass-soft)}
+.wf{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13.5px}
+.tr .bar{height:26px;border-radius:6px;background:var(--soft);position:relative;overflow:hidden}
+.tr .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;transition:width .3s}
+.tr .bar s{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(45deg,var(--bad-soft) 0 6px,transparent 6px 12px);text-decoration:none}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.flow span{background:var(--soft);border-radius:6px;padding:5px 10px}
+.flow i{color:var(--brass-ink);font-style:normal}
+@media (max-width:980px){.amap,.dl,.bl{grid-template-columns:1fr}.risks{grid-template-columns:repeat(2,minmax(0,1fr))}.classes{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3){border-right:0}.step:nth-child(-n+3){border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.lev,.vs,.risks,.classes{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}.tr{grid-template-columns:80px minmax(0,1fr) 90px}}
+/* Chapter 3 additions: process wheel, KYCR profiler, asset explorer, allocation and measurement labs */
+.lc svg,.fun svg,.donuts svg{width:100%;height:auto;display:block}
+.lc text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.lc .ax{stroke:var(--line);stroke-width:1}
+.lc .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.lc path.ln{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.lc .lbl{font-family:var(--f-body);font-size:11.5px}
+.steps2{font-family:var(--f-mono);font-size:13px;background:var(--soft);border-radius:8px;padding:10px 12px;display:grid;gap:3px;overflow-x:auto}
+.steps2 b{font-weight:600;color:var(--ink)}
+.ed input,.ed select{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:5px 6px;font-family:var(--f-mono);font-size:12.5px;width:100%;min-width:52px}
+.ed td,.ed th{padding:5px 6px;vertical-align:middle}
+.ed td.n{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.ed tr.in td{background:var(--ok-soft)}
+.ed tr.out td{opacity:.6}
+.ed tfoot td{font-weight:600;background:var(--soft)}
+.pane[hidden]{display:none!important}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 86px;gap:10px;align-items:center;font-size:13px}
+.bars .t{height:20px;background:var(--soft);border-radius:6px;overflow:hidden;position:relative}
+.bars .t i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.bars .t s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars .num{text-align:right}
+.verdict{font-family:var(--f-display);font-size:22px}
+@media (max-width:640px){.bars div{grid-template-columns:84px minmax(0,1fr) 70px}}
+.cmt{border-left:3px solid var(--info);background:var(--info-soft);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;margin:10px 0}
+.cmt .h{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--info);margin-bottom:3px}
+.cmtlist{display:grid;gap:8px}
+.cmtlist .cmt{margin:0}
+.triad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.triad div{background:var(--soft);border-radius:10px;padding:12px;display:grid;gap:4px;font-size:13.5px}
+.triad b{font-family:var(--f-display);font-size:16px}
+.rpt{display:grid;gap:12px}
+#mcqs .mcq{align-content:start}
+.tl svg{width:100%;height:auto;display:block}
+.tl text{font-family:var(--f-mono);font-size:11.5px;fill:var(--muted)}
+.tl .big{font-family:var(--f-display);font-size:17px;fill:var(--ink)}
+.tl .ax{stroke:var(--line);stroke-width:2}
+.xl{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-family:var(--f-mono);font-size:13px;background:var(--paper)}
+.xl span{padding:8px 10px;background:var(--soft);color:var(--muted);font-style:italic;border-right:1px solid var(--line)}
+.xl code{padding:8px 10px;overflow-x:auto;white-space:nowrap;flex:1;min-width:0}
+.tvres{display:grid;gap:2px}
+.tvres small{color:var(--muted);font-size:12.5px}
+.tvres b{font-family:var(--f-mono);font-size:30px;font-weight:500;line-height:1.15;overflow-wrap:anywhere}
+.field input:disabled{opacity:.55;background:var(--soft)}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.triad{grid-template-columns:1fr}.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.four .step{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}}
+.edl{margin:6px 0 0;padding-left:18px;display:grid;gap:5px}
+.edl s{color:var(--muted)}
+.edl b{font-weight:600}
+.wheel svg{width:100%;height:auto;display:block}
+.wheel .nd{cursor:pointer}
+.wheel .nd circle{stroke:var(--card);stroke-width:3}
+.wheel .nd.on circle{stroke:var(--ink);stroke-width:3}
+.wheel text{font-family:var(--f-display);font-size:13px;fill:#fff}
+.wheel .num{font-family:var(--f-mono);font-size:10.5px;fill:rgba(255,255,255,.85)}
+.wheel .arc{fill:none;stroke:var(--line);stroke-width:2.5}
+.wheel .ctr{font-family:var(--f-display);font-size:15px;fill:var(--ink)}
+.wheel .ctr2{font-family:var(--f-mono);font-size:10.5px;fill:var(--muted)}
+.sc svg{width:100%;height:auto;display:block}
+.sc text{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.sc .dot{cursor:pointer}
+.sc .lb{font-family:var(--f-body);font-size:11px;fill:var(--ink)}
+.atbl tr{cursor:pointer}
+.atbl tr.off td{opacity:.45}
+.atbl tr.sel td{background:var(--brass-soft)}
+.pips{letter-spacing:2px;color:var(--brass-ink);font-family:var(--f-mono)}
+.dims8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dims8 div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;display:grid;gap:3px}
+.dims8 b{font-size:14px}
+.flag{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:8px 12px;font-size:14px}
+@media (max-width:980px){.dims8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<header class="hero" id="top">
+  <canvas id="guilloche" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">AI-Enabled Learning Companion</div>
+      <h1 class="book">Wealth Management <span>&amp; Financial Planning Analytics</span></h1>
+      <div class="chap">
+        <div class="n">3</div>
+        <div><h2>Scientific Approach of Wealth Management</h2><p>Seven steps turn wealth management from intuition into a repeatable science: know the client, know the assets, plan, allocate, measure, revise and report. Profile a client, explore every asset class, build and test allocations, and measure results the way a professional would. Read, experiment, test yourself, and talk it through with your AI tutor.</p></div>
+      </div>
+      <div class="targets" aria-label="Chapter targets">
+        <span>The scientific framework of wealth management</span><span>The process of wealth management</span><span>The 7 steps of wealth management</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="row">
+        <svg class="ring" viewBox="0 0 84 84" role="img" aria-label="Chapter progress">
+          <circle class="bg" cx="42" cy="42" r="36"></circle>
+          <circle class="fg" id="ringFg" cx="42" cy="42" r="36" stroke-dasharray="226.2" stroke-dashoffset="226.2" transform="rotate(-90 42 42)"></circle>
+          <text id="ringTxt" x="42" y="48" text-anchor="middle">0%</text>
+        </svg>
+        <div>
+          <small>Your chapter progress</small>
+          <div class="k" id="progLabel">Just getting started</div>
+          <small id="progDetail">0 of 0 sections · 0/15 MCQs</small>
+        </div>
+      </div>
+      <div class="ai-pill" id="aiPill"><span class="dot" id="aiDot"></span><span id="aiTxt">Connecting AI tutor…</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Companion sections">
+  <div class="wrap" id="navLinks">
+    <a href="#overview" data-v="overview"><span class="t">00</span>Overview</a>
+    <a href="#learn" data-v="learn"><span class="t">01</span>Read the Chapter</a>
+    <a href="#kycr" data-v="kycr"><span class="t">02</span>KYCR Profiler</a>
+    <a href="#assets" data-v="assets"><span class="t">03</span>Asset Explorer</a>
+    <a href="#allocate" data-v="allocate"><span class="t">04</span>Allocation Lab</a>
+    <a href="#measure" data-v="measure"><span class="t">05</span>Measure &amp; Rebalance</a>
+    <a href="#practice" data-v="practice"><span class="t">06</span>Practice</a>
+    <a href="#tutor" data-v="tutor"><span class="t">AI</span>Ask the Tutor</a>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+  <div class="vhead">
+    <div class="eyebrow">Chapter 3 at a glance</div>
+    <h2>Not an art of intuition, but a science of method.</h2>
+    <p>Every recommendation is tested against the client's goals, risk capacity, horizon and values, then implemented, measured and refined, like a hypothesis in the scientific method. Seven steps make a complex task structured, transparent and repeatable.</p>
+  </div>
+  <div class="grid2" style="align-items:start">
+    <div class="card" style="display:grid;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">The process of wealth management</div><h3 style="font-size:19px;margin-top:4px">Seven scientific steps</h3></div><span style="font-size:12.5px;color:var(--muted)">Select a step</span></div>
+      <div class="wheel" id="wheel"></div>
+      <div class="callout" id="wheel-note"></div>
+    </div>
+    <div class="card" style="display:grid;gap:12px">
+      <div><div class="eyebrow">Thought-provoking question 7 · did the portfolio fail?</div><h3 style="font-size:19px;margin-top:4px">Judge it against the goal, and the risk taken</h3></div>
+      <div class="bars" id="ov-bars"></div>
+      <p style="font-size:13.5px">The portfolio trailed the benchmark by 2 points, yet beat the 9% the goal required by 5 points with half the volatility. Its Sharpe ratio (risk-free 6.5%) is <b id="ov-sh"></b> against the benchmark's <b id="ov-shb"></b>. The failure was in the report's framing, not the portfolio.</p>
+      <button class="btn sm" data-go="measure" data-load="tp7" style="justify-self:start">Work it in Measure &amp; Rebalance →</button>
+    </div>
+  </div>
+  <div class="triad" id="triad"></div>
+  <p class="quote">“Selection tells us what to invest in, but it is asset allocation that determines the proportions of investment.”<small>Step 4 · Asset Selection and Allocation</small></p>
+  <div class="dims" id="dims"></div>
+  <div class="grid4" id="startCards"></div>
+  <div class="card" style="display:grid;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Review comments</div><h3 style="font-size:19px;margin-top:4px">Reviewer corrections and clarifications</h3></div><span class="tag">Shown in blue throughout</span></div><p style="font-size:14px;color:var(--muted)">The second review marks 75 changes in the printed chapter. The chapter text in this companion uses the reviewed wording. Each comment below shows the printed text (struck through) and its replacement, plus a few clarifications. Every comment also appears beside its section or question.</p><div class="cmtlist" id="cmtList"></div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn" hidden>
+  <div class="vhead">
+    <div class="eyebrow">01 · Read the Chapter</div>
+    <h2>The full chapter, section by section</h2>
+    <p>Mark each section once you understand it. Use <b>Explain</b> to have the tutor walk through it, or <b>Quiz me</b> for a fresh question on that section. Blue boxes are review comments on the printed text.</p>
+  </div>
+  <div class="learn">
+    <nav class="toc" id="toc" aria-label="Chapter contents"></nav>
+    <div id="sections"></div>
+  </div>
+</section>
+
+<!-- KYCR -->
+<section class="view" id="v-kycr" hidden>
+  <div class="vhead">
+    <div class="eyebrow">02 · KYCR Profiler · Step 1</div>
+    <h2>Capacity and willingness are different questions</h2>
+    <p>A scientific risk profile measures both what the client <i>can</i> afford to lose (capacity: horizon, income, buffers, obligations) and what they <i>will</i> tolerate (willingness: stated attitude, experience, and how they actually behaved in a fall). The lower of the two should set the portfolio.</p>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">Client profile</div><h3 style="font-size:19px;margin-top:4px" id="ky-title">Build a profile</h3></div><div class="presets" id="ky-pre"></div></div>
+    <div class="dl">
+      <div class="form" style="display:grid;gap:12px" id="ky-form"></div>
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="bars" id="ky-bars"></div>
+        <div class="grid3" id="ky-stats"></div>
+        <div id="ky-flags" style="display:grid;gap:8px"></div>
+        <div class="callout" id="ky-note"></div>
+      </div>
+    </div>
+    <div class="steps2" id="ky-steps"></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px"><h3 style="font-size:18px">Why KYCR matters: eight dimensions (1.1–1.8)</h3><div class="dims8" id="ky-dims"></div><div id="ky-cmt"></div></div>
+</section>
+
+<!-- ASSETS -->
+<section class="view" id="v-assets" hidden>
+  <div class="vhead">
+    <div class="eyebrow">03 · Asset Explorer · Step 2 KYIA</div>
+    <h2>Every asset class, matched to a client's needs</h2>
+    <p>Set the client's constraints and see which instruments from §2.1–2.12 fit. Ratings are illustrative and relative (1 = lowest, 5 = highest), for comparison and discussion, not product advice. Select any instrument for its description and the reviewer's corrections.</p>
+  </div>
+  <div class="card" style="display:grid;gap:14px">
+    <div class="grid4">
+      <div class="field"><label for="as-h">Client's horizon</label><select id="as-h"><option value="0.5">Under 1 year</option><option value="2">1–3 years</option><option value="5">3–7 years</option><option value="10">7 years or more</option></select></div>
+      <div class="range"><label for="as-r">Highest risk acceptable <b id="as-rv"></b></label><input type="range" class="slider" id="as-r" min="1" max="5" step="1"></div>
+      <div class="field"><label for="as-l">Liquidity needed</label><select id="as-l"><option value="1">Not important</option><option value="3">Within weeks</option><option value="4">Within days</option></select></div>
+      <div class="field"><label for="as-i">Main purpose</label><select id="as-i"><option value="any">Any</option><option value="inc">Regular income</option><option value="gro">Growth</option><option value="pro">Protection / hedge</option><option value="tax">Tax saving</option></select></div>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div class="sc"><div id="as-sc"></div><div class="legend"><span><i style="background:var(--brass)"></i>Fits the constraints</span><span><i style="background:var(--line)"></i>Does not fit</span></div></div>
+      <div class="card" id="as-det" style="display:grid;gap:8px;background:var(--soft);border:0"></div>
+    </div>
+    <div class="callout" id="as-note"></div>
+    <div class="tbl-wrap"><table class="atbl" id="as-tbl"></table></div>
+  </div>
+</section>
+
+<!-- ALLOCATE -->
+<section class="view" id="v-allocate" hidden>
+  <div class="vhead">
+    <div class="eyebrow">04 · Allocation Lab · Step 4</div>
+    <h2>Why spread, how much, and how to protect it</h2>
+    <p>See how correlation drives diversification, set a strategic mix with a tactical tilt, run an insured (floor-protected) allocation through a crash, and test whether a core–satellite portfolio's satellites earn their cost.</p>
+  </div>
+  <div class="steps four" id="al-tabs" role="tablist"></div>
+  <div id="al-body"></div>
+</section>
+
+<!-- MEASURE -->
+<section class="view" id="v-measure" hidden>
+  <div class="vhead">
+    <div class="eyebrow">05 · Measure &amp; Rebalance · Steps 5–7</div>
+    <h2>Measure honestly, rebalance with discipline, report against the goal</h2>
+    <p>Absolute, relative and risk-adjusted returns; why time-weighted and money-weighted returns differ; how far a portfolio drifts and what rebalancing costs; and how to frame results so a client sees whether their goals are on track.</p>
+  </div>
+  <div class="steps four" id="me-tabs" role="tablist"></div>
+  <div id="me-body"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice" hidden>
+  <div class="vhead">
+    <div class="eyebrow">06 · Conceptual Assessment</div>
+    <h2>Test your understanding</h2>
+    <p>The chapter's 15 MCQs (with the reviewer's wording) and answer key, AI-generated extras, and its 8 thought-provoking questions. Write an answer and the tutor will give feedback; several can be worked in the labs first.</p>
+  </div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b id="mcq-score" class="num" style="font-size:22px">0 / 15</b> <span style="color:var(--muted);font-size:14px">correct on first try</span></div>
+    <div class="score-strip" id="strip"></div>
+    <div style="display:flex;gap:8px"><button class="btn sm" id="mcq-new">AI: new question</button><button class="btn sm ghost" id="mcq-reset">Reset answers</button></div>
+  </div>
+  <div id="ai-quiz"></div>
+  <div class="grid2" id="mcqs"></div>
+  <div class="vhead" style="margin-top:10px"><h2 style="font-size:26px">Thought-provoking questions</h2><p>Behaviour, framing and professional judgement: where the science meets the client.</p></div>
+  <div class="grid2" id="tpq"></div>
+  <div class="card" style="display:grid;gap:8px"><span class="tag" style="justify-self:start">Open in the labs</span><h3 style="font-size:19px">Questions 3, 4, 5, 7 and 8, set up for you</h3>
+    <ul style="margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px"><li><b>TP3 diversification in a bull market:</b> what correlation does to risk, and what it costs in a rally.</li><li><b>TP4 risk tolerance after losses:</b> willingness falls while capacity stays the same.</li><li><b>TP5 and TP7 goal vs benchmark:</b> the report that should have been written.</li><li><b>TP8 the “aggressive” client who panics:</b> stated vs revealed tolerance.</li></ul>
+    <div class="sec-actions"><button class="btn sm" data-go="allocate" data-load="tp3">TP3 in Allocation Lab</button><button class="btn sm" data-go="kycr" data-load="tp4">TP4 in KYCR Profiler</button><button class="btn sm" data-go="measure" data-load="tp5">TP5 in Measure &amp; Rebalance</button><button class="btn sm" data-go="measure" data-load="tp7">TP7 in Measure &amp; Rebalance</button><button class="btn sm" data-go="kycr" data-load="tp8">TP8 in KYCR Profiler</button><button class="btn sm primary" data-ask="Coach me through thought-provoking question 1 of Chapter 3: a client follows every recommendation of a sophisticated portfolio model but abandons it in a downturn and locks in losses. Ask me what this says about the limits of optimisation first, then check my reasoning against the chapter's KYCR and risk-tolerance ideas.">Work TP1 with the tutor</button></div>
+  </div>
+</section>
+
+<!-- TUTOR -->
+<section class="view" id="v-tutor" hidden>
+  <div class="vhead">
+    <div class="eyebrow">AI · Chapter-grounded tutor</div>
+    <h2>Ask anything about Chapter 3</h2>
+    <p>The tutor answers from this chapter's content, works any calculation step by step, and says when a question goes beyond the chapter. When AI is unavailable, it searches the chapter text instead.</p>
+  </div>
+  <div class="tutor">
+    <div class="chat">
+      <div class="chat-head"><b>Scientific Wealth Management Tutor</b><div style="display:flex;gap:8px"><button class="btn sm ghost" id="stop" hidden>Stop</button><button class="btn sm ghost" id="clear">New chat</button></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="composer" id="composer">
+        <textarea id="q" placeholder="Ask about a step, an asset class, an allocation type, a return measure, or describe a client…" aria-label="Your question"></textarea>
+        <button class="btn primary" type="submit" id="send">Ask</button>
+      </form>
+    </div>
+    <div class="side">
+      <div class="card">
+        <h4>Teaching style</h4>
+        <div class="mode" id="modes">
+          <label><input type="radio" name="mode" value="explain" checked> <span><b>Explain</b><br><small style="color:var(--muted)">Clear answers with worked numbers</small></span></label>
+          <label><input type="radio" name="mode" value="socratic"> <span><b>Socratic</b><br><small style="color:var(--muted)">Guides you with questions</small></span></label>
+          <label><input type="radio" name="mode" value="simple"> <span><b>Beginner</b><br><small style="color:var(--muted)">Plain language, everyday examples</small></span></label>
+          <label><input type="radio" name="mode" value="exam"> <span><b>Exam prep</b><br><small style="color:var(--muted)">Crisp, point-wise answers</small></span></label>
+        </div>
+      </div>
+      <div class="card">
+        <h4>Try asking</h4>
+        <div class="chips" id="suggest"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<footer class="foot"><div class="wrap">
+  <span>Wealth Management &amp; Financial Planning Analytics · Chapter 3 Learning Companion</span>
+  <span>For learning only, not personalised financial advice. Progress is saved in this browser.</span>
+</div></footer>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>isFinite(n)?(n<0?"−":"")+"₹"+Math.round(Math.abs(n)).toLocaleString("en-IN"):"–";
+const cr=n=>!isFinite(n)?"–":(n<0?"−":"")+(Math.abs(n)>=1e7?"₹"+(Math.abs(n)/1e7).toFixed(2)+" cr":Math.abs(n)>=1e5?"₹"+(Math.abs(n)/1e5).toFixed(2)+" lakh":inr(Math.abs(n)));
+const parse=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)?n:0};
+const fmt=n=>n?Math.round(n).toLocaleString("en-IN"):"";
+const pc=(n,d=1)=>isFinite(n)?(n*100).toFixed(d)+"%":"–";
+const store={get(k,d){try{const v=localStorage.getItem("wm3:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("wm3:"+k,JSON.stringify(v))}catch(e){}}};
+const imp=t=>`<div class="callout"><b>Key point:</b> ${t}</div>`;
+const tbl=(head,rows)=>`<div class="tbl-wrap"><table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join("")}</tr>`).join("")}</table></div>`;
+const ill=(t,b)=>`<div class="illus"><b class="t">${t}</b>${b}</div>`;
+/* ================= REVIEW COMMENTS (reviewer corrections and clarifications) ================= */
+const ED=(a,b)=>`<li><s>${a}</s> → <b>${b}</b></li>`;
+const EL=(...x)=>`<ul class="edl">${x.join("")}</ul>`;
+const CMTS=[
+ {id:"intro",sec:"s-intro",t:"Reviewer edits · introduction",b:"The chapter text here uses the reviewed wording."+EL(ED("generating Steady income","generating steady income"),ED("Wealth is instrumental to fulfil the dreams and goals of all the individuals and family associates","Wealth helps individuals and families fulfill their aspirations and achieve important life goals"),ED("it would be magical if the exact amount of wealth is available at the desired time…","it would be ideal to have the required amount of wealth available at the right time to meet each planned life goal."),ED("Executing these goal of life with highest order of precision","Achieving these life goals with a high degree of precision"),ED("requires a scientific approach which involves an extensive understanding of the client…","requires a scientific approach based on a thorough understanding of clients and their requirements."),ED("A wealth manager must follow these steps to make this huge and complex task a cakewalk.","A wealth manager can use these steps to make this complex task more structured and manageable."),ED("lead to highest order of transparency and satisfaction for the client.","lead to the highest level of transparency and client satisfaction."))},
+ {id:"fig",sec:"s-frame",t:"Reviewer · figure spellings",b:"The process figure, repeated at every step, prints “Know Your Client <b>Requirments</b>”; the KYCR infographic prints “Better <b>Undestanding</b>” and “<b>INVESTIMENT</b> EXPERIENCE”. The artlog images spell them correctly (Requirements, Understanding, Investment), so the typeset figures need replacing. The figures in this companion use the correct spelling."},
+ {id:"kycr",sec:"s-s1",t:"Reviewer edits · Step 1 KYCR",b:EL(ED("Though we would take a deeper dive into the KYCR process in chapter 4, it is important to see the various dimensions of KYCR process that makes is so crucial.","Although we will examine the KYCR process in greater detail in Chapter 4, it is important to understand the various dimensions that make it so crucial."),ED("It adds to the confidence of the clients are they are more likely to remain loyal…","It strengthens clients’ confidence, making them more likely to remain loyal and engage with a wealth manager who prioritizes their personal goals."),ED("builds the trust, transparency needed for long-term success fostering a healthy and professional relationship.","builds the trust and transparency needed for long-term success, fostering a healthy and professional relationship."))},
+ {id:"kyia",sec:"s-s2",t:"Reviewer edits · Step 2 KYIA introduction",b:EL(ED("The inherent characteristics of the assets makes the grounds for selecting them as best instruments to meet the customised goals of the clients.","The inherent characteristics of each asset provide the basis for assessing its suitability for meeting a client’s customized goals."),ED("Later in chapter 5 would deal with the assets in details however, an overview of the broad categories of assets are enumerated below.","Chapter 5 examines these asset classes in greater detail. For now, the broad categories are outlined below."))},
+ {id:"bank",sec:"s-21",t:"Reviewer edits · bank assets, government and post office schemes",b:EL(ED("However, it carries a flexibility of premature termination (PMT) that gives a freedom to liquidate the investment anytime before maturity at a predefined cost by the bank.","Fixed deposits may be closed before maturity, subject to the bank’s applicable terms and any premature-withdrawal penalty."),ED("• Government Schemes (heading, then a new paragraph)","Government Schemes — (a dash, continuing like the bullets above)"),ED("The Public Government backed schemes","The Government backed schemes (delete “Public”)"),ED("Section 80C of the Income Tax Act under old regime.","Section 80C of the Income-tax Act, 1961, subject to the conditions applicable under the old tax regime."),ED("senior Citizens Savings Scheme (SCSS)","Senior Citizens’ Savings Scheme (SCSS)"),ED("the 15-year PPF","the PPF (delete “15-year”)"),ED("PPF combines attractive interest with tax benefits,","PPF is a government small-savings scheme available through post offices and banks"),ED("SCSS offering one of the highest fixed-income rates.","SCSS offers a government-backed interest-bearing option for eligible senior citizens; the rate is notified periodically."))+"Also: “ciitzens” → citizens; “specific segment For example” needs a full stop."},
+ {id:"fi",sec:"s-23",t:"Reviewer edits · fixed income",b:EL(ED("Government Securities (G-Sec) are low risk securities issued by central government.","Government securities (G-Secs) are debt instruments issued by the Central Government. They carry very low sovereign credit risk but may be exposed to interest-rate and market-price risk."),ED("these bonds provide a unique blend of security and inflation protection, ensuring investors benefit from fluctuating interest cycles … a hedge against changing economic trends.","their interest rate resets periodically in line with the notified benchmark, reducing exposure to changes in market interest rates compared with fixed-rate instruments."),ED("Retail Direct Scheme (RDG Account)","Retail Direct Gilt (RDG) Account"))+"Clarification: fresh issues of Sovereign Gold Bonds have been discontinued by the government; existing SGBs can still be held to maturity or traded on exchanges. Check the current position before recommending them."},
+ {id:"mm",sec:"s-24",t:"Reviewer edits · money market",b:EL(ED("(maximum up to a period of 1 year)","with maturities of up to one year"),ED("With zero default risk","T-Bills carry negligible sovereign credit risk (although investors may still face reinvestment and, if sold before maturity, market-price risk)"))+"Clarification: under RBI's directions, Certificates of Deposit are issued in minimum amounts of ₹5 lakh, not ₹1,00,000 as printed. Minimum amounts for T-Bills and CPs are also set by RBI and should be checked against the current directions. “the next choice, Issued” needs a full stop."},
+ {id:"eq",sec:"s-25",t:"Reviewer edits · equity and commodities",b:EL(ED("Equity investments are ideal for long-term growth, nevertheless they can be held for shorter time span too.","Equities are generally more suitable for investors with a longer investment horizon, although they may also be held for shorter periods depending on the investor’s objectives and risk capacity."),ED("Investments in tangible assets, often traded on Exchanges and Over-The-Counter (OTC) markets.","Commodity investments provide exposure to physical commodities or commodity-linked contracts, which may be traded on exchanges or OTC markets."))},
+ {id:"re",sec:"s-27",t:"Reviewer edits · real estate, REITs and InvITs",b:EL(ED("real estate offers tangible value and serves as a hedge against inflation. It also provides diversification benefits in an investment portfolio.","real estate may offer some inflation protection over long periods, but outcomes depend on location, costs, rental demand and market conditions."),ED("Contemporary asset within real estate are Real Estate Investment Trusts (REITs),","Contemporary investment vehicles in the real estate sector include Real Estate Investment Trusts (REITs)"),ED("delivering a steady income stream while supporting the nation’s economic growth.","may provide income distributions, subject to the performance and cash flows of the underlying infrastructure assets."))},
+ {id:"oth",sec:"s-28",t:"Reviewer edits · derivatives, collectibles and funds",b:EL(ED("the right, but not the obligation to buy","the right, but not the obligation, to buy (comma after “obligation”)"),ED("Collectibles such as rare coins, stamps, and vintage cars gaining value over time","Collectibles such as rare coins, stamps, and vintage cars may gain value over time"),ED("Another type of funds are ETFs (Exchange-Traded Funds) which are build on idea by holding a similar basket of assets while trading on stock exchanges,","Another type of pooled investment vehicle is an exchange-traded fund (ETF), which holds a basket of securities and trades on a stock exchange"))},
+ {id:"ins",sec:"s-211",t:"Reviewer edits · insurance and alternatives",b:EL(ED("Instead of lumpsum payin or payout option, Annuities come in, converting a lump sum into a steady stream of income, fixed or variable, for a secure and peaceful retirement.","Annuities convert a lump-sum investment, or in some cases a series of contributions, into a stream of income according to the selected annuity option."),ED("Unit-Linked Insurance Plans (ULIPs) brings them all together.","Unit-Linked Insurance Plans (ULIPs) bring these elements together."),ED("Beyond stocks, bonds … alternative investments, offering diversification and pursue returns that are less tied to everyday market movements. Non-traditional investments offering diversification.","Alternative investments may provide diversification and return opportunities that are less closely linked to traditional markets, although they can involve higher complexity, costs and liquidity constraints."),ED("(it is to be noted that trading in cryptos are subject to regulatory approvals in any country.)","it is important to note that trading in cryptocurrencies is subject to regulatory approval in each country."),ED("For Example: Market linked Debentures","For example: Market linked Debentures"))},
+ {id:"fp",sec:"s-s3",t:"Reviewer edits · Step 3 financial planning",b:EL(ED("Goal setting process can be understood in details later in Chapter 6.","The goal-setting process is discussed in greater detail in Chapter 6."),ED("The turning point where plans become action,","The stage at which plans are translated into action"))},
+ {id:"sel",sec:"s-s4",t:"Reviewer edits · Step 4 asset selection",b:EL(ED("Asset Selection and Allocation are key components","Asset selection and allocation are key components"),ED("government bonds fixed deposits or blue-chip stocks,","government bonds, fixed deposits, or blue-chip stocks"))},
+ {id:"alloc",sec:"s-alloc",t:"Reviewer edits and a clarification · asset allocation",b:EL(ED("diversification enhances portfolio stability and smoothens returns over time","…and may help smooth portfolio returns over time"),ED("the entire investment is divided in to two parts.","the entire portfolio is divided into two parts"),ED("These aim to earn extra returns (alpha)","These aim to generate excess returns"))+"Clarification: the evidence usually cited (Brinson, Hood and Beebower, 1986) shows that asset allocation explains most of the <i>variability</i> of a portfolio's returns over time. It does not show that allocation explains most of the <i>level</i> of return, so “more significant impact on long-term performance” should be read in that sense."},
+ {id:"perf",sec:"s-s5",t:"Reviewer edits · Step 5 performance measurement",b:EL(ED("realized/unrealized gains or losses.","realized and unrealized gains or losses"),ED("the excess return (alpha) is +2%","the excess return is +2% (delete “(alpha)”)"),ED("A truly scientific evaluation","A comprehensive evaluation"),ED("Time Weighted Rate of Return Vs Money weighted Rate of Return","Time-Weighted Rate of Return (TWROR) versus Money-Weighted Rate of Return (MWROR)"),ED("TWRoR / MWRoR / MWR","TWROR / MWROR, used consistently"))+"Why “alpha” goes: a simple return above the benchmark is <i>excess return</i>. Alpha (item c of §5.3) is the return beyond what the portfolio's beta predicts, so the two should not share a name."},
+ {id:"reb",sec:"s-s6",t:"Reviewer edit · Step 6 rebalancing",b:EL(ED("Encourages a buy-low, sell-high behaviour- trimming overperforming assets and reinvesting in underweighted ones.","Promotes disciplined rebalancing by trimming assets that have become overweight and adding to those that are underweight."))+"The reworded MCQ 10 still uses “buy-low, sell-high” as its answer, which remains a fair summary of the effect."},
+ {id:"rep",sec:"s-s7",t:"Reviewer edits · Step 7 client reporting",b:EL(ED("(monthly, quarterly, semi-annually)","monthly, quarterly or semi-annually"),ED("Returns over different periods (monthly, YTD, annualized),","returns over different periods (monthly, year to date, and annualized)"),ED("Purchases, sales, and redemptions, dividend and interest receipts, and realized capital gains and losses.","purchases, sales and redemptions; dividend and interest receipts; and realized capital gains and losses."),ED("Each report is tailored to the specific requirements of the clients.","Each report is tailored to the specific requirements of the client."))+"The “Benefits of Scientific Client Reporting” wheel is garbled in the text layer; its five segments read: Transparency and Accountability, Technology-Enabled Delivery, Compliance and Record-Keeping, Informed Decision-Making, and Relevance and Customization."},
+ {id:"recap",sec:"s-recap",t:"Reviewer edit · recap",b:"Remove the last recap bullet, “Integration of Technology & Behavioral Science – AI, robo-advisors, and data analytics enhance precision; behavioral finance addresses emotional biases.” The chapter does not cover it. It is omitted here."},
+ {id:"mcq3",sec:"s-cmp",t:"Reviewer edit · MCQ 3",b:EL(ED("Risk tolerance assessment mainly prevents:","Risk tolerance assessment primarily helps reduce the likelihood of:"))+"An assessment cannot <i>prevent</i> emotional reactions; it reduces their likelihood. Answer (c) is unchanged."},
+ {id:"mcq8",sec:"s-cmp",t:"Reviewer edit · MCQ 8",b:EL(ED("b. Return relative to volatility","b. Excess return over the risk-free rate per unit of total portfolio risk."))+"The Sharpe ratio subtracts the risk-free rate; the printed option omitted it."},
+ {id:"mcq13",sec:"s-cmp",t:"Reviewer edit · MCQ 13",b:EL(ED("b. Spreading exposure across uncorrelated assets","b. Spreading exposure across assets with low or imperfect correlations"))+"Diversification works whenever correlation is below +1; assets need not be uncorrelated. See the Allocation Lab."},
+ {id:"tpq",sec:"s-cmp",t:"Reviewer edits · thought-provoking questions 2, 7 and 8",b:EL(ED("One delivers consistent client satisfaction, the other faces repeated client dissatisfaction","One consistently achieves high client satisfaction, while the other faces repeated dissatisfaction"),ED("The client is unhappy however; the client’s financial goal required only 9% annual return and Portfolio volatility was half the benchmark.","The client is unhappy. However, the client’s financial goal required an annual return of only 9%, and the portfolio’s volatility was half that of the benchmark."),ED("What failed: the client or the KYCR process?","What does this behaviour reveal about the adequacy of the KYCR process and the assessment of risk tolerance?"))}
+];
+const C=id=>{const c=CMTS.find(x=>x.id===id);return`<aside class="cmt"><span class="h">✎ Review comment · ${c.t}</span>${c.b}</aside>`};
+
+/* ================= CHAPTER CONTENT ================= */
+const STEPS=[["KYCR","Know Your Client Requirements","Goals, risk tolerance, life circumstances, compliance: the 360° view.","s-s1","kycr"],["KYIA","Know Your Investible Assets","Bank, government, fixed income, money market, equity, commodities, real estate, derivatives, funds, insurance, alternatives.","s-s2","assets"],["Plan","Financial Planning","Goal setting, analysis, strategizing, implementation, monitoring.","s-s3","learn"],["Allocate","Asset Selection & Allocation","What to invest in, then how much: SAA, TAA, IAA, core–satellite.","s-s4","allocate"],["Measure","Performance Measurement","Absolute, relative and risk-adjusted returns; TWROR vs MWROR; attribution.","s-s5","measure"],["Revise","Revision & Rebalancing","Review when life or markets change; restore target weights when they drift.","s-s6","measure"],["Report","Client Reporting","Summary, performance, transactions, risk and allocation, tailored to the client.","s-s7","measure"]];
+const DIMS=[
+ {id:"d1",num:"Step 1",title:"Know the client (KYCR)",items:["Eight dimensions of KYCR","Risk tolerance & goals","Compliance and trust"]},
+ {id:"d2",num:"Step 2",title:"Know the assets (KYIA)",items:["Bank, government, post office","Bonds, money market, equity","Real assets, funds, alternatives"]},
+ {id:"d3",num:"Steps 3–4",title:"Plan and allocate",items:["Five-stage financial planning","Six asset-selection factors","SAA, TAA, IAA, core–satellite"]},
+ {id:"d4",num:"Steps 5–7",title:"Measure, revise, report",items:["Absolute, relative, risk-adjusted","Revision triggers & rebalancing","Scientific client reporting"]}
+];
+const S=[
+{id:"s-intro",dim:null,num:"3.0",title:"Introduction: wealth management as a science",html:`
+<p>Wealth management is not merely an art of intuition and experience; it is fundamentally a <b>science</b>, grounded in systematic methodologies, data analysis and strategic planning. Applying scientific principles helps individuals and institutions make better decisions to grow, preserve and transfer wealth.</p>
+<p>It is the holistic management of financial resources to achieve defined goals: wealth creation, generating steady income, capital preservation and efficient transfer across generations. It draws on economics, finance, psychology and behavioural science.</p>
+<p>Wealth helps individuals and families fulfill their aspirations and achieve important life goals; it would be ideal to have the required amount of wealth available at the right time to meet each planned life goal. Achieving these life goals with a high degree of precision requires a scientific approach based on a thorough understanding of clients and their requirements, together with an understanding of market dynamics.</p>
+<p>A wealth manager can use these steps to make this complex task more structured and manageable. This simplifies the process and can lead to the highest level of transparency and client satisfaction.</p>
+${C("intro")}`},
+{id:"s-frame",dim:null,num:"3.1",title:"The scientific framework: seven steps",html:`
+<p>Wealth management is a purpose-driven discipline centred on clearly defined financial objectives. Every recommendation is assessed against the client's goals, risk-bearing capacity, horizon and personal values. The framework mirrors the <b>scientific method</b>: strategies are formulated, implemented, monitored and refined against measurable outcomes, turning isolated decisions into a coherent process.</p>
+${tbl(["Step","Name","Core question"],[["1","Know Your Client Requirements (KYCR)","Who is the client and what do they need?"],["2","Know Your Investible Assets (KYIA)","What can the money be invested in?"],["3","Financial Planning","What is the roadmap from today to the goals?"],["4","Asset Selection & Allocation","What to hold, and in what proportions?"],["5","Performance Measurement","Is it working, and at what risk?"],["6","Revision & Rebalancing","What has changed, and how do we correct?"],["7","Client Reporting","How do we communicate it clearly?"]])}
+${C("fig")}`},
+{id:"s-d1",dim:"d1",head:true,num:"Step 1",title:"Know Your Client Requirements (KYCR)",html:`<p>The cornerstone: understanding today, planning tomorrow, building trust.</p>`},
+{id:"s-s1",dim:"d1",num:"Step 1",title:"KYCR and why it matters",html:`
+<p>KYCR means thoroughly understanding a client's financial situation, goals, risk tolerance and preferences. The KYCR infographic covers personal information, family situation, financial goals, liabilities and obligations, risk tolerance, investment experience, and income and net worth, through the cycle <i>understand → analyse → advise</i>. Its benefits: better understanding (a 360° view), personalised solutions, risk management, stronger relationships and regulatory compliance.</p>
+<p>Although we will examine the KYCR process in greater detail in Chapter 4, it is important to understand the various dimensions that make it so crucial:</p>
+<ol><li><b>Personalized financial planning (1.1):</b> every client has distinct aspirations (retirement, preservation, education, a home, legacy). A comprehensive KYCR identifies needs, expectations, commitments and preferences so the strategy fits both immediate requirements and long-term objectives.</li>
+<li><b>Risk management (1.2):</b> assessing risk tolerance lets the portfolio match the client's comfort with fluctuations, reducing the likelihood of reactive decisions in volatile markets.</li>
+<li><b>Regulatory compliance (1.3):</b> KYCR is a regulatory obligation in many jurisdictions, reinforcing Anti-Money Laundering (AML) and Know Your Customer (KYC) requirements. Collecting, verifying and maintaining accurate information protects clients and firms from legal, reputational and compliance risk.</li>
+<li><b>Building trust and relationships (1.4):</b> genuine understanding fosters trust. It strengthens clients’ confidence, making them more likely to remain loyal and engage with a wealth manager who prioritizes their personal goals.</li>
+<li><b>Effective goal setting (1.5):</b> clear, measurable goals let both sides track progress and provide accountability.</li>
+<li><b>Efficient resource allocation (1.6):</b> suggesting only relevant products avoids misallocation and raises satisfaction.</li>
+<li><b>Adaptability to life changes (1.7):</b> marriage, a child, career moves reshape priorities; knowing the client's wider life helps anticipate them.</li>
+<li><b>Enhanced client experience (1.8):</b> clients who feel valued and understood stay.</li></ol>
+<p>In short, KYCR is integral to a client-centric approach: it aligns strategies with objectives and builds the trust and transparency needed for long-term success, fostering a healthy and professional relationship.</p>
+${C("kycr")}`},
+{id:"s-d2",dim:"d2",head:true,num:"Step 2",title:"Know Your Investible Assets (KYIA)",html:`<p>Twelve families of assets, each with characteristics that make it suitable, or not, for a given goal.</p>`},
+{id:"s-s2",dim:"d2",num:"Step 2",title:"KYIA: matching assets to goals",html:`
+<p>Clients' money can be invested across many asset classes and vehicles, depending on goals, risk tolerance and horizon. The inherent characteristics of each asset provide the basis for assessing its suitability for meeting a client’s customized goals. Chapter 5 examines these asset classes in greater detail. For now, the broad categories are outlined below.</p>
+${C("kyia")}`},
+{id:"s-21",dim:"d2",num:"2.1–2.2",title:"Bank assets, government and post office schemes",html:`
+<ul><li><b>Savings accounts:</b> instant liquidity with modest interest that varies by bank.</li>
+<li><b>Fixed deposits (FDs):</b> money locked in for a fixed tenure for assured returns. Fixed deposits may be closed before maturity, subject to the bank’s applicable terms and any premature-withdrawal penalty. Shielded from market volatility, they suit conservative investors seeking capital preservation and steady income.</li>
+<li><b>Recurring deposits (RDs):</b> small regular deposits earning fixed returns, suited to those with steady income.</li>
+<li><b>Government schemes</b> — Government-backed schemes like the Public Provident Fund (PPF) are a cornerstone of long-term planning, with tax benefits under Section 80C of the Income-tax Act, 1961, subject to the conditions applicable under the old tax regime. National Savings Certificates (NSC) give fixed returns with tax deductions; the Sukanya Samriddhi Yojana serves the girl child. Some schemes target specific segments: the Senior Citizens’ Savings Scheme (SCSS) for senior citizens, and the Atal Pension Yojana (APY) for workers in the unorganised sector.</li></ul>
+<p><b>Post office schemes (2.2)</b> are safe, government-backed instruments: the Savings Account; Time Deposits and Recurring Deposits; for long-term goals, the PPF, a government small-savings scheme available through post offices and banks, and the Sukanya Samriddhi Account; for retirees, the Monthly Income Account and SCSS. SCSS offers a government-backed interest-bearing option for eligible senior citizens; the rate is notified periodically.</p>
+${C("bank")}`},
+{id:"s-23",dim:"d2",num:"2.3",title:"Fixed income securities",html:`
+<p>Investments providing regular interest and possible price appreciation when interest rates fall.</p>
+<ol type="a"><li><b>Government bonds:</b> government securities (G-Secs) are debt instruments issued by the Central Government. They carry very low sovereign credit risk but may be exposed to interest-rate and market-price risk.</li><li><b>State government bonds:</b> State Development Loans (SDLs), issued by state governments.</li><li><b>Corporate bonds/debentures:</b> issued by PSUs, banks, municipal corporations and companies, with varying risk and return.</li><li><b>Convertible bonds:</b> convertible into equity.</li><li><b>Sovereign Gold Bonds:</b> government-issued, with interest plus gold-price appreciation.</li></ol>
+<p><b>Floating Rate Savings Bonds (FRSB):</b> issued by the government; their interest rate resets periodically in line with the notified benchmark, reducing exposure to changes in market interest rates compared with fixed-rate instruments.</p>
+<p>Through the RBI <b>Retail Direct Gilt (RDG) Account</b>, individuals can invest in G-Secs, SDLs, T-Bills, SGBs and FRSBs directly with the Reserve Bank of India, improving access and transparency.</p>
+${C("fi")}`},
+{id:"s-24",dim:"d2",num:"2.4",title:"Money market instruments",html:`
+<p>Short-term investments with maturities of up to one year, returning value at maturity.</p>
+${tbl(["Instrument","Issuer · tenure","Profile"],[["Treasury Bills","RBI for the Government · 91, 182 or 364 days","T-Bills carry negligible sovereign credit risk (although investors may still face reinvestment and, if sold before maturity, market-price risk); deep liquidity; capital preservation"],["Certificates of Deposit","Banks · up to one year","Stable, predictable returns above a savings account; aimed at institutions and HNIs"],["Commercial Paper","Companies · up to one year, unsecured","Higher yields than government securities, moderate risk; minimum ₹5,00,000"]])}
+${C("mm")}`},
+{id:"s-25",dim:"d2",num:"2.5–2.6",title:"Equity and commodities",html:`
+<p><b>Equity (2.5)</b> is an ownership stake: a proportional claim on earnings and assets, often with voting rights. It offers long-term wealth creation through capital appreciation and dividends, with higher risk from markets, the economy, the industry and the company. Equities are generally more suitable for investors with a longer investment horizon, although they may also be held for shorter periods depending on the investor’s objectives and risk capacity.</p>
+<p><b>Commodities (2.6):</b> commodity investments provide exposure to physical commodities or commodity-linked contracts, which may be traded on exchanges or OTC markets.</p>
+<ol type="a"><li><b>Precious metals:</b> gold, silver, platinum, rhodium, palladium. Gold as a hedge against inflation and uncertainty; the others also have industrial uses.</li><li><b>Base metals:</b> aluminium, copper, zinc, steel; sensitive to economic cycles.</li><li><b>Energy:</b> crude oil, natural gas; volatile, driven by geopolitics and supply–demand.</li><li><b>Agricultural:</b> wheat, turmeric, jeera, castor seed, cotton seed; subject to climate and policy.</li></ol>
+${C("eq")}`},
+{id:"s-27",dim:"d2",num:"2.7",title:"Real estate, REITs and InvITs",html:`
+<p>Property (commercial, residential, industrial, agricultural) bought for income or appreciation, through rent, value growth or development. Compared with stocks and bonds, real estate may offer some inflation protection over long periods, but outcomes depend on location, costs, rental demand and market conditions. It needs significant capital, carries maintenance costs and is relatively illiquid. Commercial property generally yields more rent than residential, with long leases and corporate tenants.</p>
+<p>Contemporary investment vehicles in the real estate sector include <b>Real Estate Investment Trusts (REITs)</b>, which distribute income from rent-generating property with liquidity and diversification. <b>Infrastructure Investment Trusts (InvITs)</b> pool funds into highways, power transmission and telecom towers, and may provide income distributions, subject to the performance and cash flows of the underlying infrastructure assets.</p>
+${C("re")}`},
+{id:"s-28",dim:"d2",num:"2.8–2.10",title:"Derivatives, art and collectibles, funds",html:`
+<p><b>Derivatives (2.8)</b> derive value from an underlying asset; used for hedging, speculation and leverage, with high risk.</p>
+<ol type="a"><li><b>Forwards:</b> private, customised contracts at a fixed future price; counterparty risk.</li><li><b>Futures:</b> standardised, exchange-traded, daily settlement reduces default risk.</li><li><b>Options:</b> the right, but not the obligation, to buy (call) or sell (put) at a set price by expiry.</li><li><b>Swaps:</b> exchange of cash-flow streams linked to rates, currencies or commodities.</li></ol>
+<p><b>Art and collectibles (2.9):</b> paintings, sculptures and photography by renowned artists; collectibles such as rare coins, stamps, and vintage cars may gain value over time through scarcity and history.</p>
+<p><b>Funds (2.10):</b> pooled vehicles run by professionals. Mutual funds spread money across stocks, bonds and other securities. Another type of pooled investment vehicle is an exchange-traded fund (ETF), which holds a basket of securities and trades on a stock exchange, with diversification, liquidity and low cost. ELSS funds add Section 80C deductions (old regime) with a three-year lock-in. Index funds passively track benchmarks such as the NIFTY 50.</p>
+${C("oth")}`},
+{id:"s-211",dim:"d2",num:"2.11–2.12",title:"Insurance and alternative assets",html:`
+<p><b>Insurance (2.11)</b> protects wealth. Life insurance safeguards dependants; endowment plans add savings. Annuities convert a lump-sum investment, or in some cases a series of contributions, into a stream of income according to the selected annuity option. For protection, growth and tax benefits in one plan, Unit-Linked Insurance Plans (ULIPs) bring these elements together.</p>
+<p><b>Alternative assets (2.12):</b> alternative investments may provide diversification and return opportunities that are less closely linked to traditional markets, although they can involve higher complexity, costs and liquidity constraints.</p>
+<ol type="a"><li><b>Private equity:</b> ownership stakes in private companies; long-term, illiquid.</li><li><b>Hedge funds:</b> leverage, derivatives and short selling; mainly for accredited investors.</li><li><b>Cryptocurrencies:</b> decentralised, highly volatile digital assets; it is important to note that trading in cryptocurrencies is subject to regulatory approval in each country.</li><li><b>Structured products:</b> combinations of equity, fixed income and options for tailored risk–return; for example, Market Linked Debentures (MLDs).</li></ol>
+${C("ins")}`},
+{id:"s-d3",dim:"d3",head:true,num:"Steps 3–4",title:"Plan and allocate",html:`<p>From a roadmap to a portfolio: what to invest in, then how much.</p>`},
+{id:"s-s3",dim:"d3",num:"Step 3",title:"Financial planning",html:`
+<p>A systematic process: evaluate the current position, identify aspirations, and build a roadmap, analysing income, expenses, assets, liabilities and cash flows. A good plan integrates budgeting, saving, investing, debt, tax, insurance and retirement. It is not a one-time exercise but evolves with circumstances, the economy and markets.</p>
+${tbl(["Stage","What happens"],[["Goal setting","Identify short-, medium- and long-term goals and prioritise them by urgency and feasibility. The goal-setting process is discussed in greater detail in Chapter 6."],["Analysis","Evaluate income, expenses, assets and liabilities: spending patterns, savings potential, debt."],["Strategizing","Design the roadmap: asset allocation, diversification, tax, liquidity and insurance, matched to risk profile and horizon."],["Implementation","The stage at which plans are translated into action: buying insurance, allocating funds, with discipline."],["Monitoring","Regular reviews and realignment as markets, life events and goals change."]])}
+<p>Financial planning provides clarity, control and confidence.</p>
+${C("fp")}`},
+{id:"s-s4",dim:"d3",num:"Step 4.1",title:"Asset selection",html:`
+<p>Asset selection and allocation are key components of investment strategy: choosing the right mix and distributing money to optimise return for the risk taken. (Chapter 8 goes deeper.) Selection is a structured, data-driven evaluation of asset classes on expected return, risk, liquidity and correlation with the rest of the portfolio. Six factors guide it:</p>
+<ol type="a"><li><b>Risk tolerance:</b> questionnaires and Monte Carlo simulations quantify it. Risk-averse investors may favour government bonds, fixed deposits, or blue-chip stocks; risk-seekers small caps or emerging markets.</li><li><b>Time horizon:</b> long horizons absorb volatile growth assets; short goals need liquid, stable options such as T-Bills or money market funds. Asset–liability matching aligns durations with goals.</li><li><b>Market conditions and outlook:</b> interest rates, inflation, GDP, geopolitics; e.g. commodities and inflation-linked bonds in inflationary times.</li><li><b>Diversification benefits:</b> mean–variance optimisation and correlation matrices can justify an asset that is risky alone but lowers portfolio volatility.</li><li><b>Regulatory, tax and liquidity:</b> permissible investments, LTCG vs STCG, and access to funds.</li><li><b>Alignment with goals:</b> goal-based frameworks link assets to milestones.</li></ol>
+<p><i>Selection tells us what to invest in; allocation determines the proportions.</i></p>
+${C("sel")}`},
+{id:"s-alloc",dim:"d3",num:"Step 4.2",title:"Asset allocation and its types",html:`
+<p>Asset allocation distributes capital across equities, fixed income, real estate, commodities and cash to balance risk and return. It rests on modern portfolio theory and on evidence that allocation decisions matter more than individual security selection. Rather than predicting short-term moves, it builds a structure aligned with goals, risk appetite, horizon and liquidity needs.</p>
+<p><b>Diversification</b> across assets with low, zero or negative correlation cushions poor performance in any one (equities in a bear market offset by bonds or gold) and may help smooth portfolio returns over time. Diversification says <i>why</i> to spread; the allocation types say <i>how much</i>.</p>
+${tbl(["Type","Idea","Suits"],[["Strategic (SAA)","Long-term policy mix from historical returns, volatility and correlations; the baseline","Every investor: the anchor"],["Tactical (TAA)","Temporary deviations from SAA to exploit valuations or protect against downside","Managers with a disciplined view"],["Insured (IAA)","A floor value is set; the portfolio participates in gains but moves to low-risk assets as it nears the floor","Risk-averse investors, retirees, those near a milestone"],["Core–satellite","The portfolio is divided into two parts: a low-cost diversified core (60–80%) and satellites (20–40%) that aim to generate excess returns","Investors wanting control of cost and risk with room to outperform"]])}
+<p>Core: index funds, ETFs, large-cap funds, high-quality bonds. Satellites: small-cap or thematic funds, sectors, emerging and international equity, gold, REITs, alternatives. Allocation accepts that markets are unpredictable but builds portfolios that can withstand volatility.</p>
+${C("alloc")}`},
+{id:"s-d4",dim:"d4",head:true,num:"Steps 5–7",title:"Measure, revise, report",html:`<p>The feedback loop that keeps the plan honest.</p>`},
+{id:"s-s5",dim:"d4",num:"Step 5",title:"Performance measurement",html:`
+<p>Quantitative evaluation of returns over a period, considering risk, costs and benchmarks, to inform future strategy and reporting.</p>
+<ol><li><b>Absolute performance (5.1):</b> total return including capital appreciation, dividends, interest, and realized and unrealized gains or losses. ₹10,00,000 growing to ₹11,50,000 in a year is a 15% absolute return, but without context.</li>
+<li><b>Relative performance (5.2):</b> return against a benchmark (Nifty 50, Sensex or a blended index matching the allocation). 12% against a 10% benchmark is an excess return of +2%.</li>
+<li><b>Risk-adjusted performance (5.3):</b> a comprehensive evaluation must incorporate risk. <i>Sharpe</i>: excess return per unit of total risk. <i>Treynor</i>: return relative to systematic risk. <i>Alpha</i>: return beyond what beta predicts. <i>Sortino</i>: like Sharpe, using only downside risk.</li>
+<li><b>Time-Weighted Rate of Return (TWROR) versus Money-Weighted Rate of Return (MWROR) (5.4):</b> TWROR removes the effect of the investor's deposits and withdrawals and is used to evaluate managers; MWROR reflects the investor's actual experience, including the timing and size of cash flows.</li>
+<li><b>Attribution analysis (5.5):</b> splits return into asset allocation, security selection and market timing effects.</li></ol>
+<p>Performance measurement is about the quality, consistency and risk-efficiency of returns, not just numbers (Chapter 9 goes deeper).</p>
+${C("perf")}`},
+{id:"s-s6",dim:"d4",num:"Step 6",title:"Revision and rebalancing",html:`
+<p><b>Portfolio revision (6.1)</b> is the systematic, periodic review of the portfolio. Triggers: (a) changes in life circumstances; (b) goals met, postponed or redefined; (c) tax and regulatory changes; (d) economic or market regime changes; (e) underperformance or overexposure. A scientific approach uses structured reviews (quarterly, half-yearly), analytical tools and documentation of every change.</p>
+<p><b>Portfolio rebalancing (6.2)</b> restores the allocation to its original or revised target when markets make it drift (strong equities raise equity weight, and with it risk). It helps to (a) maintain risk–return alignment, (b) preserve diversification, and (c) promote disciplined rebalancing by trimming assets that have become overweight and adding to those that are underweight. Scientific rebalancing weighs transaction costs, taxes and cash-flow needs.</p>
+${C("reb")}`},
+{id:"s-s7",dim:"d4",num:"Step 7",title:"Client reporting",html:`
+<p>The communication bridge: turning complex data into clear, actionable insight. Reports come at predefined intervals (monthly, quarterly or semi-annually), increasingly through dashboards.</p>
+${tbl(["Component","Contents"],[["Portfolio summary","Total AUM, asset-class breakdown, liabilities where applicable, net worth"],["Performance analysis","Returns over different periods (monthly, year to date, and annualized), benchmark comparison, progress toward goals"],["Transaction details","Purchases, sales and redemptions; dividend and interest receipts; and realized capital gains and losses"],["Risk and allocation insights","Current vs target allocation, sector and geography, volatility, beta, value at risk"]])}
+<p>Benefits go beyond the numbers: transparency and accountability, technology-enabled delivery, compliance and record-keeping, informed decision-making, and relevance and customization. Each report is tailored to the specific requirements of the client.</p>
+${C("rep")}`},
+{id:"s-recap",dim:null,num:"Recap",title:"Conclusion and recap",html:`
+<p>The scientific approach is an ongoing, methodical process that keeps decisions rational, goal-driven and responsive, turning wealth management from a reactive service into a proactive discipline.</p>
+<ul><li><b>Wealth management as a science:</b> data, analysis and systematic process instead of intuition.</li><li><b>Seven steps:</b> a framework for every decision.</li><li><b>KYCR:</b> goals, risk tolerance and life circumstances for personalised strategies.</li><li><b>KYIA:</b> the suitable asset classes, from bank deposits to alternatives.</li><li><b>Financial planning:</b> define, analyse, strategise, implement, monitor.</li><li><b>Asset selection and allocation:</b> the right mix by risk–return, horizon and diversification.</li><li><b>Performance measurement:</b> absolute, relative and risk-adjusted, with attribution.</li><li><b>Revision and rebalancing:</b> stay aligned with goals and markets.</li><li><b>Client reporting:</b> transparent updates that support decisions.</li></ul>
+${C("recap")}`},
+{id:"s-cmp",dim:null,num:"Assess",title:"Conceptual assessment: notes on the questions",html:`
+<p>The chapter closes with 15 MCQs and 8 thought-provoking questions, all in the Practice tab with the reviewer's wording. These comments record what changed.</p>
+${C("mcq3")}${C("mcq8")}${C("mcq13")}${C("tpq")}`}
+];
+const MCQ=[
+["The scientific approach to wealth management primarily emphasizes:",["Market intuition","Emotional decision-making","Systematic, data-driven processes","Short-term speculation"],2,"Data, analysis and a repeatable process."],
+["The KYCR step is essential because it:",["Maximizes commissions","Aligns financial strategies with client realities","Eliminates market risk","Guarantees portfolio returns"],1,"KYCR is the foundation of tailored advice."],
+["Risk tolerance assessment primarily helps reduce the likelihood of:",["Tax liabilities","Regulatory non-compliance","Emotional investment reactions during volatility","Over-diversification"],2,"A portfolio within the client's comfort zone is less likely to be abandoned."+C("mcq3")],
+["Asset selection in a scientific framework prioritizes:",["Market popularity","Expected risk-return relationship","Brand reputation","Historical hype"],1,"Return, risk, liquidity and correlation."],
+["Strategic Asset Allocation (SAA) is best described as:",["Daily trading strategy","Long-term policy allocation","Short-term speculation model","Emergency liquidity planning"],1,"The baseline policy mix."],
+["Tactical Asset Allocation (TAA) differs from SAA because it:",["Ignores long-term goals","Allows temporary deviations based on market conditions","Eliminates risk","Focuses only on bonds"],1,"Short-term flexibility around the strategic mix."],
+["Insured Asset Allocation (IAA) primarily protects:",["Manager reputation","Minimum portfolio value","Tax efficiency","Liquidity ratios"],1,"A floor value below which the portfolio should not fall."],
+["Sharpe Ratio measures:",["Absolute profit","Excess return over the risk-free rate per unit of total portfolio risk","Tax-adjusted performance","Portfolio turnover"],1,"(Rp − Rf) ÷ σp."+C("mcq8")],
+["Time-weighted return is mainly used to:",["Reflect investor emotions","Evaluate manager performance","Calculate tax liability","Estimate inflation"],1,"It removes the effect of client cash flows the manager does not control."],
+["Rebalancing promotes discipline by encouraging:",["Market timing","Buy-high, sell-low behaviour","Buy-low, sell-high behaviour","Passive neglect"],2,"Trimming overweight winners, adding to underweight assets."],
+["Portfolio revision is triggered primarily by:",["Daily price changes","Life and market structural changes","Social media trends","Random market noise"],1,"Life events, goals, tax rules and regime changes."],
+["A benchmark must be:",["Popular","Aggressive","Relevant to portfolio structure","Always equity-based"],2,"A blended benchmark matching the allocation."],
+["Diversification reduces risk by:",["Eliminating losses","Spreading exposure across assets with low or imperfect correlations","Avoiding equities","Holding only cash"],1,"Any correlation below +1 reduces portfolio volatility."+C("mcq13")],
+["Money-weighted return reflects:",["Theoretical portfolio growth","Investor’s actual experience","Market average","Risk-free performance"],1,"It includes the timing and size of the investor's cash flows."],
+["Client reporting primarily strengthens:",["Portfolio volatility","Transparency and trust","Trading frequency","Tax exposure"],1,"The communication bridge."]
+];
+const TPQ=[
+["A client follows every quantitative recommendation made by a sophisticated portfolio model, yet abandons the strategy during a market downturn and locks in losses. What does this reveal about the limits of technical optimization in advisory practice?","An optimal portfolio the client cannot hold is not optimal. Compare stated and revealed tolerance in the KYCR Profiler."],
+["Two advisors use identical data, tools, and market forecasts. One consistently achieves high client satisfaction, while the other faces repeated dissatisfaction despite similar portfolio performance. What professional factors might explain the difference?","Think KYCR depth, expectation-setting, communication and reporting."],
+["A portfolio designed to minimize volatility consistently underperforms a concentrated strategy over a long bull market. The client begins to question the value of diversification. How should a professional interpret and respond to this tension?","Diversification is insurance; see the correlation chart in the Allocation Lab."],
+["An investor who once tolerated high risk becomes extremely conservative after a period of losses, even though their financial capacity remains unchanged. What does this shift suggest about the nature of risk profiling?","Willingness moves with experience; capacity does not. Load it in the KYCR Profiler."],
+["A portfolio underperforms its benchmark but fully funds every planned life goal on schedule. The client still feels disappointed. What does this scenario suggest about how success is framed in wealth management?","Goal-based vs relative framing. See Goal report in Measure & Rebalance."],
+["A planner strictly follows algorithm-driven allocation models even when a client’s emotional comfort level suggests a softer approach. The plan is mathematically sound but relationship strain grows. What professional dilemma is emerging here?","Model fidelity vs client suitability and trust."],
+["A portfolio returned 14% this year, whereas the benchmark returned 16%. The client is unhappy. However, the client’s financial goal required an annual return of only 9%, and the portfolio’s volatility was half that of the benchmark. Did the portfolio fail scientifically? Should performance be judged relatively or goal-wise? What reporting mistake occurred?","Compute the Sharpe ratios. Load it in Measure & Rebalance."],
+["A client claims to be aggressive but panics during a 10% market correction and exits investments. What does this behaviour reveal about the adequacy of the KYCR process and the assessment of risk tolerance? How should risk tolerance be measured scientifically? Suggest corrective steps.","Stated vs revealed tolerance; capacity vs willingness. Load it in the KYCR Profiler."]
+];
+const strip=h=>h.replace(/<sup>/g,"^").replace(/<s>/g,"[print: ").replace(/<\/s>/g,"]").replace(/<tr>/g,"\n").replace(/<\/t[dh]>/g," | ").replace(/<br>/g,"\n").replace(/<\/p>|<\/li>|<\/div>|<\/aside>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&nbsp;/g," ").replace(/\n\s*\n+/g,"\n").trim();
+const KNOW=S.map(s=>`## ${s.num} ${s.title}\n${strip(s.html).replace(/✎ Review comment[\s\S]*$/,"")}`).join("\n\n")
+ +"\n\n## Formulas\nAbsolute return = (end - start + income) / start. Excess return = portfolio - benchmark. Sharpe = (Rp - Rf)/sd. Treynor = (Rp - Rf)/beta. Jensen's alpha = Rp - [Rf + beta(Rm - Rf)]. Sortino = (Rp - Rf)/downside deviation. Two-asset risk: sd^2 = w1^2 s1^2 + w2^2 s2^2 + 2 w1 w2 rho s1 s2. TWROR: chain-link sub-period returns. MWROR: IRR of the investor's cash flows. CPPI / insured allocation: equity = multiplier x (portfolio - floor)."
+ +"\n\n## Review comments (reviewer corrections) on the printed chapter\n"+CMTS.map(c=>`${c.t}: ${strip(c.b)}`).join("\n")
+ +"\n\n## Thought-provoking questions\n"+TPQ.map((t,i)=>`${i+1}. ${t[0]}`).join("\n")
+ +"\n\n## Chapter MCQs with answers\n"+MCQ.map((m,i)=>`${i+1}. ${m[0]} Answer: ${m[1][m[2]]}`).join("\n");
+const CHUNKS=S.flatMap(s=>strip(s.html).split("\n").filter(x=>x.length>40&&!x.startsWith("✎")).map(t=>({sec:s,t})));
+
+/* ================= PROGRESS ================= */
+let done=new Set(store.get("done",[]));
+let mcqState=store.get("mcq",{});
+let visited=new Set(store.get("visited",[]));
+const learnable=S.filter(s=>!s.head);
+const TOOLS=["kycr","assets","allocate","measure","tutor"];
+function updateProgress(){
+  const secs=learnable.filter(s=>done.has(s.id)).length;
+  const right=Object.values(mcqState).filter(v=>v.ok).length,answered=Object.keys(mcqState).length;
+  const tools=TOOLS.filter(v=>visited.has(v)).length;
+  const pct=Math.round(100*(secs/learnable.length*0.55+answered/MCQ.length*0.3+tools/TOOLS.length*0.15));
+  $("#ringFg").style.strokeDashoffset=226.2*(1-pct/100);$("#ringTxt").textContent=pct+"%";
+  $("#progLabel").textContent=pct>=90?"Chapter mastered":pct>=60?"Well on your way":pct>=25?"Building momentum":pct>0?"Off to a start":"Just getting started";
+  $("#progDetail").textContent=`${secs} of ${learnable.length} sections · ${right}/${MCQ.length} MCQs correct · ${tools}/${TOOLS.length} tools used`;
+  DIMS.forEach(d=>{const all=learnable.filter(s=>s.dim===d.id),k=all.filter(s=>done.has(s.id)).length;const b=$(`#bar-${d.id}`);if(b)b.style.width=(all.length?100*k/all.length:0)+"%"});
+  $$("#toc a[data-s]").forEach(a=>{const ck=a.querySelector(".ck");if(ck)ck.textContent=done.has(a.dataset.s)?"✓":""});
+}
+
+/* ================= OVERVIEW + LEARN ================= */
+$("#dims").innerHTML=DIMS.map((d,i)=>`<a class="dim" href="#learn" data-jump="s-${d.id}">${i<3?'<span class="flow-arrow" aria-hidden="true">→</span>':""}<span class="step">${d.num}</span><h3>${d.title}</h3><ul>${d.items.map(x=>`<li>${x}</li>`).join("")}</ul><div class="bar"><i id="bar-${d.id}"></i></div></a>`).join("");
+const START=[["kycr","Profile","Capacity vs willingness: build a client's risk profile and spot stated-vs-revealed gaps."],["assets","Explore","All twelve KYIA asset families, filtered by horizon, risk, liquidity and purpose."],["allocate","Allocate","Correlation, SAA and TAA, an insured floor through a crash, and core–satellite costs."],["measure","Measure","Sharpe, alpha, TWROR vs MWROR, drift and rebalancing, and a goal-based report."]];
+$("#startCards").innerHTML=START.map(s=>`<a class="card" href="#${s[0]}" style="text-decoration:none;color:inherit;display:grid;gap:6px"><span class="eyebrow">${s[1]}</span><span style="font-size:14px;color:var(--muted)">${s[2]}</span><span style="color:var(--brass-ink);font-size:14px;font-weight:600">Open →</span></a>`).join("");
+$("#toc").innerHTML=S.map(s=>`<a href="#learn" data-jump="${s.id}" ${s.head?'class="d"':`data-s="${s.id}"`}><span class="mono">${s.num}</span><span>${s.title}</span>${s.head?"":'<span class="ck"></span>'}</a>`).join("");
+$("#sections").innerHTML=S.map(s=>`<article class="sec${s.head?" dimhead":""}" id="${s.id}">
+ <div class="h"><span class="mono">${s.num}</span><h3>${s.title}</h3></div>
+ <div class="prose">${s.html}</div>
+ ${s.head?"":`<div class="sec-actions"><button class="btn sm done-btn" data-done="${s.id}" aria-pressed="${done.has(s.id)}">${done.has(s.id)?"✓ Understood":"Mark as understood"}</button><button class="btn sm" data-explain="${s.id}">Explain</button><button class="btn sm" data-quiz="${s.id}">Quiz me</button></div>`}
+</article>`).join("");
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]");
+  if(j){e.preventDefault();go("learn");requestAnimationFrame(()=>document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+  const d=e.target.closest("[data-done]");
+  if(d){const id=d.dataset.done;done.has(id)?done.delete(id):done.add(id);store.set("done",[...done]);d.setAttribute("aria-pressed",done.has(id));d.textContent=done.has(id)?"✓ Understood":"Mark as understood";updateProgress();return}
+  const x=e.target.closest("[data-explain]");
+  if(x){const s=S.find(s=>s.id===x.dataset.explain);ask(`Explain section ${s.num} "${s.title}" so I really understand it. Use an example and end with one check-your-understanding question.`);return}
+  const q=e.target.closest("[data-quiz]");
+  if(q){const s=S.find(s=>s.id===q.dataset.quiz);go("practice");aiQuiz(s);return}
+  const g=e.target.closest("[data-go]");
+  if(g){const L=LOADERS[g.dataset.go];if(L&&g.dataset.load)L(g.dataset.load);go(g.dataset.go);return}
+  const a=e.target.closest("[data-ask]");
+  if(a){ask(a.dataset.ask);return}
+});
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+const segSet=(id,v)=>$$(id+" button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v)));
+const LOADERS={};
+
+/* generic line chart */
+function lineChart(el,series,o){const W=760,H=o.h||300,L=64,R=16,T=14,B=34;
+  const xs0=Math.min(...series.flatMap(s=>s.pts.map(p=>p[0]))),xs1=Math.max(...series.flatMap(s=>s.pts.map(p=>p[0])));
+  let ymax=Math.max(1,...series.flatMap(s=>s.pts.map(p=>p[1])));const step=niceStep(ymax/4);ymax=Math.ceil(ymax/step)*step;
+  const X=x=>L+(x-xs0)/(xs1-xs0||1)*(W-L-R),Y=y=>T+(1-Math.max(0,y)/ymax)*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=0;v<=ymax+1e-6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||5;for(let x=Math.ceil(xs0/xt)*xt;x<=xs1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}"></line>`;
+  (o.marks||[]).forEach(m=>{s+=`<line x1="${X(m.x)}" x2="${X(m.x)}" y1="${T}" y2="${Y(0)}" style="stroke:${m.c||"var(--muted)"};stroke-dasharray:4 4"></line><text class="lbl" x="${X(m.x)+(m.anchor==="end"?-5:5)}" y="${T+12+(m.dy||0)}" text-anchor="${m.anchor||"start"}" style="fill:${m.c||"var(--muted)"}">${esc(m.t)}</text>`});
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}"></path>`;
+    if(se.end){const p=se.pts[se.pts.length-1];s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" style="fill:${se.c}"></circle>`}});
+  el.innerHTML=s+"</svg>"}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),m=x/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+const crf=v=>v>=1e7?(v/1e7).toFixed(v%1e7?1:0)+" cr":v>=1e5?(v/1e5).toFixed(0)+" L":String(v);
+
+
+/* ================= HELPERS ================= */
+const r2=x=>Math.round(x*100)/100;
+const barRow=(l,w,c,v,mark)=>`<div><span>${l}</span><span class="t"><i style="width:${Math.max(0,Math.min(1,w))*100}%;background:${c}"></i>${mark!=null?`<s style="left:calc(${Math.max(0,Math.min(1,mark))*100}% - 1px)"></s>`:""}</span><span class="num mono">${v}</span></div>`;
+function bindIn(map,st,key,fn){Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(!el)return;el.addEventListener("input",()=>{st[k]=parse(el.value);store.set(key,st);fn()});if(el.inputMode==="numeric")el.addEventListener("blur",()=>{el.value=fmt(st[k])})})}
+const putIn=(map,st)=>Object.entries(map).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=el.inputMode==="numeric"?fmt(st[k]):st[k]});
+const pct1=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(1)+"%";
+const sgn=n=>(n<0?"−":"+")+inr(Math.abs(n)).replace("−","");
+const nf=(n,d=0)=>isFinite(n)?n.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d}):"–";
+/* line chart with a floating y-axis */
+function lineChart2(el,series,o){const W=760,H=o.h||280,L=64,R=16,T=14,B=34;const all=series.flatMap(s=>s.pts);
+  const x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0]));let lo=Math.min(...all.map(p=>p[1])),hi=Math.max(...all.map(p=>p[1]));if(o.y0!=null)lo=Math.min(lo,o.y0);if(o.y1!=null)hi=Math.max(hi,o.y1);
+  const step=niceStep((hi-lo||hi||1)/4);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi=lo+step;
+  const X=x=>L+(x-x0)/(x1-x0||1)*(W-L-R),Y=y=>T+(1-(y-lo)/(hi-lo))*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||"Chart")}">`;
+  for(let v=lo;v<=hi+step/1e6;v+=step)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"></line><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${o.yf(v)}</text>`;
+  const xt=o.xstep||1;for(let x=Math.ceil(x0/xt)*xt;x<=x1;x+=xt)s+=`<text x="${X(x)}" y="${H-12}" text-anchor="middle">${o.xf?o.xf(x):x}</text>`;
+  s+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"></line>`;
+  series.forEach(se=>{if(!se.pts.length)return;s+=`<path class="ln" d="${se.pts.map((p,i)=>`${i?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" ")}" style="stroke:${se.c}${se.dash?";stroke-dasharray:6 5":""}${se.w?";stroke-width:"+se.w:""}"></path>`;
+    if(se.dots)se.pts.forEach(p=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" style="fill:${se.c}"></circle>`})});
+  el.innerHTML=s+"</svg>"}
+const lk=v=>v>=1e7?(v/1e7).toFixed(2)+" cr":(v/1e5).toFixed(v%1e5?1:0)+" L";
+const yM=v=>{const a=Math.abs(v);return a>=1e7?(v/1e7).toFixed(a>=1e8?0:1)+" cr":a>=1e5?(v/1e5).toFixed(a>=1e6?0:1)+" L":a>=1e3?(v/1e3).toFixed(0)+"k":nf(v)};
+const rs2=n=>isFinite(n)?(n<0?"−":"")+"₹"+Math.abs(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}):"–";
+const P2=(x,d=2)=>isFinite(x)?(x<-5e-7?"−":"")+Math.abs(x*100).toFixed(d)+"%":"–";
+const leg=ss=>ss.filter(s=>s.n).map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join("");
+
+/* ================= TVM CORE (Excel conventions: money paid out is negative) ================= */
+const q_=(r,n)=>Math.pow(1+r,n);
+const xFV=(r,n,pmt,pv,t)=>Math.abs(r)<1e-12?-(pv+pmt*n):-(pv*q_(r,n)+pmt*(1+r*t)*(q_(r,n)-1)/r);
+const xPV=(r,n,pmt,fv,t)=>Math.abs(r)<1e-12?-(fv+pmt*n):-(fv+pmt*(1+r*t)*(q_(r,n)-1)/r)/q_(r,n);
+const xPMT=(r,n,pv,fv,t)=>Math.abs(r)<1e-12?-(pv+fv)/n:-(pv*q_(r,n)+fv)*r/((1+r*t)*(q_(r,n)-1));
+const xNPER=(r,pmt,pv,fv,t)=>{if(Math.abs(r)<1e-12)return pmt?-(pv+fv)/pmt:NaN;const z=pmt*(1+r*t)/r,v=(z-fv)/(pv+z);return v>0?Math.log(v)/Math.log(1+r):NaN};
+const tvG=(r,n,pmt,pv,fv,t)=>Math.abs(r)<1e-9?pv+pmt*n+fv:pv*q_(r,n)+pmt*(1+r*t)*(q_(r,n)-1)/r+fv;
+function xRATE(n,pmt,pv,fv,t){const g=r=>tvG(r,n,pmt,pv,fv,t);const bis=(a,b)=>{let ga=g(a);for(let k=0;k<100;k++){const m=(a+b)/2,gm=g(m);if((gm<0)===(ga<0)){a=m;ga=gm}else b=m}return(a+b)/2};
+  let a=0,ga=g(1e-7);for(let k=1;k<=800;k++){const b=k*0.0025,gb=g(b);if(isFinite(gb)&&(gb<0)!==(ga<0))return bis(a||1e-7,b);a=b;ga=gb}
+  a=-1e-7;ga=g(a);for(let k=1;k<=380;k++){const b=-k*0.0025,gb=g(b);if(isFinite(gb)&&(gb<0)!==(ga<0))return bis(b,a);a=b;ga=gb}return NaN}
+const ann=(r,n)=>Math.abs(r)<1e-12?n:(1-q_(r,-n))/r;
+
+/* ================= GENERIC MINI-LAB (Case Studio, Decision Desk) ================= */
+function mountLab(tabs,body,DEF,key){let st=Object.assign({k:Object.keys(DEF)[0],v:{}},store.get(key,{}));if(!DEF[st.k])st.k=Object.keys(DEF)[0];
+  $(tabs).innerHTML=Object.entries(DEF).map(([k,d])=>`<button class="step" role="tab" data-mk="${k}" style="font:inherit;color:inherit"><span class="mono">${d.tab[0]}</span><b>${d.tab[1]}</b><small style="color:var(--muted);font-size:12px">${d.tab[2]}</small></button>`).join("");
+  const dflt=k=>Object.fromEntries(DEF[k].f.map(f=>[f[0],f[2]]));const vals=k=>Object.assign(dflt(k),st.v[k]||{});const id=x=>`${key}-${x}`;
+  function render(){const k=st.k,d=DEF[k],v=vals(k);$$(tabs+" .step").forEach(b=>{const on=b.dataset.mk===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    const fld=f=>f[3]==="s"?`<div class="field"><label for="${id(f[0])}">${f[1]}</label><select id="${id(f[0])}" data-f="${f[0]}">${f[4].map(o=>`<option value="${o[0]}"${String(v[f[0]])===String(o[0])?" selected":""}>${o[1]}</option>`).join("")}</select></div>`:`<div class="field"><label for="${id(f[0])}">${f[1]}</label><input id="${id(f[0])}" data-f="${f[0]}" inputmode="${f[3]==="m"?"numeric":"decimal"}" value="${f[3]==="m"?fmt(v[f[0]]):v[f[0]]}"></div>`;
+    const rows=[];for(let i=0;i<d.f.length;){const a=d.f[i],b=d.f[i+1];if(b&&!a[5]&&!b[5]){rows.push(`<div class="field-row">${fld(a)}${fld(b)}</div>`);i+=2}else{rows.push(fld(a));i++}}
+    $(body).innerHTML=`<div class="card" style="display:grid;gap:14px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><div><div class="eyebrow">${d.e}</div><h3 style="font-size:19px;margin-top:4px">${d.t}</h3></div><div class="presets">${Object.entries(d.pre||{}).map(([p,x])=>`<button class="btn sm" data-mp="${p}">${x[0]}</button>`).join("")}<button class="btn sm ghost" data-mp="_">${d.bk?"Book values":"Reset"}</button></div></div>
+      ${d.intro?`<p style="font-size:14.5px">${d.intro}</p>`:""}<div class="dl"><div class="form" style="display:grid;gap:12px">${rows.join("")}</div><div style="display:grid;gap:12px;min-width:0"><div class="grid3" id="${id("st")}"></div><div class="lc"><div id="${id("ch")}"></div><div class="legend" id="${id("lg")}"></div></div></div></div>
+      <div class="steps2" id="${id("sp")}"></div><div class="tbl-wrap" id="${id("tw")}"><table id="${id("tb")}"></table></div><div class="callout" id="${id("nt")}"></div><div id="${id("cm")}"></div></div>`;calc()}
+  function calc(){const k=st.k,d=DEF[k],v=vals(k),R=d.c(v),isB=JSON.stringify(v)===JSON.stringify(dflt(k));
+    $("#"+id("st")).innerHTML=R.st.map(s=>`<div class="stat"><small>${s[0]}</small><b${s[3]?` style="color:${s[3]}"`:""}>${s[1]}</b>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("");
+    if(R.ch){lineChart2($("#"+id("ch")),R.ch[0],R.ch[1]);$("#"+id("lg")).innerHTML=leg(R.ch[0])}else{$("#"+id("ch")).innerHTML="";$("#"+id("lg")).innerHTML=""}
+    $("#"+id("sp")).innerHTML=R.sp.map(x=>`<div>${x}</div>`).join("");
+    $("#"+id("tw")).hidden=!R.tb;if(R.tb)$("#"+id("tb")).innerHTML=`<thead><tr>${R.tb[0].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${R.tb[1].map(r=>`<tr>${r.map(c=>`<td class="n">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    $("#"+id("nt")).innerHTML=(isB&&d.bk?`<b>Matches the book:</b> ${d.bk}. `:"")+R.nt;$("#"+id("cm")).innerHTML=(R.cm||[]).map(C).join("")}
+  $(tabs).addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(b){st.k=b.dataset.mk;store.set(key,st);render()}});
+  $(body).addEventListener("input",e=>{const el=e.target.closest("[data-f]");if(!el)return;const f=DEF[st.k].f.find(x=>x[0]===el.dataset.f);st.v[st.k]=Object.assign(vals(st.k),{[f[0]]:f[3]==="s"?(typeof f[2]==="number"?+el.value:el.value):parse(el.value)});store.set(key,st);calc()});
+  $(body).addEventListener("focusout",e=>{const el=e.target.closest("input[data-f]");if(el&&el.inputMode==="numeric")el.value=fmt(parse(el.value))});
+  $(body).addEventListener("click",e=>{const b=e.target.closest("[data-mp]");if(!b)return;const p=b.dataset.mp;if(p==="_")delete st.v[st.k];else st.v[st.k]=Object.assign(dflt(st.k),DEF[st.k].pre[p][1]);store.set(key,st);render()});
+  render();return{set(k,p){st.k=k;if(p==="_")delete st.v[k];else if(p)st.v[k]=Object.assign(dflt(k),DEF[k].pre[p][1]);store.set(key,st);render()}}}
+const xs=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(+x.toFixed(6));return o};
+
+const irr=(cfs)=>{const f=r=>cfs.reduce((s,c)=>s+c[1]/Math.pow(1+r,c[0]),0);let a=-0.95,b=3,fa=f(a);if(fa*f(b)>0)return NaN;for(let k=0;k<200;k++){const m=(a+b)/2,fm=f(m);if((fm<0)===(fa<0)){a=m;fa=fm}else b=m}return(a+b)/2};
+const pf=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(2)+"%";
+
+/* ================= OVERVIEW ================= */
+let wI=store.get("wheel",0);
+const WCOL=["#2D5F86","#3E6B5A","#7D6A1E","#2C7A4B","#7A3E2E","#5B4A86","#8A5A1C"];
+function drawWheel(){const W=440,H=380,cx=220,cy=190,R=138;const pos=STEPS.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/7;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seven steps of the wealth management process"><defs><marker id="wh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--muted)"></path></marker></defs>`;
+  for(let i=0;i<7;i++){const a0=-Math.PI/2+i*2*Math.PI/7+0.3,a1=a0+2*Math.PI/7-0.6;s+=`<path class="arc" d="M${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} A${R},${R} 0 0 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}" marker-end="url(#wh)"></path>`}
+  s+=`<text class="ctr" x="${cx}" y="${cy-4}" text-anchor="middle">Client goals</text><text class="ctr2" x="${cx}" y="${cy+14}" text-anchor="middle">a continuous loop</text>`;
+  STEPS.forEach((st,i)=>{const[x,y]=pos[i];s+=`<g class="nd${i===wI?" on":""}" data-w="${i}" role="button" tabindex="0" aria-label="Step ${i+1}: ${st[1]}"><circle cx="${x}" cy="${y}" r="36" style="fill:${WCOL[i]}"></circle><text class="num" x="${x}" y="${y-8}" text-anchor="middle">STEP ${i+1}</text><text x="${x}" y="${y+10}" text-anchor="middle">${st[0]}</text></g>`});
+  $("#wheel").innerHTML=s+"</svg>";const st=STEPS[wI];
+  $("#wheel-note").innerHTML=`<b>Step ${wI+1} · ${st[1]}.</b> ${st[2]} ${st[4]==="learn"?`<a href="#learn" data-jump="${st[3]}" class="btn sm" style="margin-left:6px">Read →</a>`:`<button class="btn sm" data-go="${st[4]}" style="margin-left:6px">Open the lab →</button>`} <a href="#learn" data-jump="${st[3]}" style="color:var(--brass-ink);font-size:13.5px;font-weight:600;margin-left:4px">Read the section</a>`}
+$("#wheel").addEventListener("click",e=>{const g=e.target.closest("[data-w]");if(g){wI=+g.dataset.w;store.set("wheel",wI);drawWheel()}});
+$("#wheel").addEventListener("keydown",e=>{const g=e.target.closest("[data-w]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();wI=+g.dataset.w;drawWheel()}});
+drawWheel();
+$("#ov-bars").innerHTML=[["Goal needs",9,"var(--ok)"],["Portfolio",14,"var(--brass)"],["Benchmark",16,"var(--muted)"]].map(r=>barRow(r[0]+" · return",r[1]/20,r[2],r[1]+"%")).join("")+[["Portfolio",8,"var(--brass)"],["Benchmark",16,"var(--muted)"]].map(r=>barRow(r[0]+" · volatility",r[1]/20,r[2],r[1]+"%")).join("");
+$("#ov-sh").textContent=((14-6.5)/8).toFixed(2);$("#ov-shb").textContent=((16-6.5)/16).toFixed(2);
+$("#triad").innerHTML=[["Data","Evidence","Client facts, market dynamics and measurable outcomes replace hunches."],["Method","Seven steps","Formulate, implement, monitor and refine, like the scientific method."],["Client","Purpose","Every decision is tested against goals, risk capacity, horizon and values."]].map(t=>`<div><span class="mono" style="font-size:11px;color:var(--brass-ink)">${t[1]}</span><b>${t[0]}</b><span>${t[2]}</span></div>`).join("");
+$("#cmtList").innerHTML=CMTS.map(c=>`<aside class="cmt"><span class="h">✎ ${c.t}</span>${c.b} <a href="#learn" data-jump="${c.sec}" style="color:var(--info);font-weight:600;white-space:nowrap">See it in the chapter →</a></aside>`).join("");
+
+/* ================= KYCR PROFILER ================= */
+const KYF=[["age","Age","n"],["dep","Financial dependants","n"],["inc","Income","s",[[3,"Stable salary"],[2,"Variable / business"],[1,"Irregular, or pension only"]]],["buf","Emergency fund (months of expenses)","n"],["hz","Investment horizon (years)","n"],["emi","EMIs as % of income","n"],["att","Stated attitude to risk","s",[[1,"Very conservative"],[2,"Conservative"],[3,"Balanced"],[4,"Growth-seeking"],[5,"Aggressive"]]],["exp","Investment experience","s",[[1,"None"],[2,"Deposits and debt only"],[3,"Mutual funds"],[4,"Direct equity"],[5,"Derivatives and alternatives"]]],["fall","If the portfolio fell 20%, they say they would…","s",[[1,"Sell everything"],[2,"Sell some"],[3,"Hold"],[4,"Buy more"]]],["past","In the last real correction, they actually…","s",[[0,"No experience yet"],[1,"Exited completely"],[2,"Reduced exposure"],[3,"Held"],[4,"Added more"]]]];
+const KY0={age:32,dep:1,inc:3,buf:6,hz:20,emi:15,att:3,exp:3,fall:3,past:0};
+const KYP={young:["Young professional",{age:28,dep:0,inc:3,buf:6,hz:25,emi:10,att:4,exp:3,fall:3,past:0}],ret:["Retiree",{age:66,dep:1,inc:1,buf:12,hz:8,emi:0,att:2,exp:2,fall:2,past:3}],tp8:["TP8: “aggressive”, exits at −10%",{age:35,dep:2,inc:3,buf:4,hz:20,emi:25,att:5,exp:3,fall:4,past:1}],tp4:["TP4: conservative after losses",{age:45,dep:2,inc:3,buf:9,hz:15,emi:10,att:1,exp:4,fall:1,past:2}]};
+let KY=Object.assign({},KY0,store.get("ky",{})),kyP=store.get("kyp","");
+$("#ky-pre").innerHTML=Object.entries(KYP).map(([k,p])=>`<button class="btn sm" data-kp="${k}">${p[0]}</button>`).join("")+`<button class="btn sm ghost" data-kp="_">Reset</button>`;
+const kyFld=f=>f[2]==="s"?`<div class="field"><label for="ky-${f[0]}">${f[1]}</label><select id="ky-${f[0]}" data-k="${f[0]}">${f[3].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`:`<div class="field"><label for="ky-${f[0]}">${f[1]}</label><input id="ky-${f[0]}" data-k="${f[0]}" inputmode="decimal"></div>`;
+$("#ky-form").innerHTML=`<div class="eyebrow">Capacity: can they afford risk?</div><div class="field-row">${kyFld(KYF[0])}${kyFld(KYF[1])}</div>${kyFld(KYF[2])}<div class="field-row">${kyFld(KYF[3])}${kyFld(KYF[4])}</div>${kyFld(KYF[5])}<div class="eyebrow" style="margin-top:6px">Willingness: will they bear it?</div>${KYF.slice(6).map(kyFld).join("")}`;
+function kyPut(){KYF.forEach(f=>{$("#ky-"+f[0]).value=String(KY[f[0]])})}
+function calcKY(){const k=KY,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const cap=[["Horizon",cl(k.hz,0,15)/15*35,35],["Age",cl(70-k.age,0,45)/45*15,15],["Income stability",(k.inc-1)/2*20,20],["Emergency fund",cl(k.buf,0,6)/6*15,15],["Dependants",Math.max(0,10-k.dep*2.5),10],["EMI burden",Math.max(0,5*(1-k.emi/50)),5]];
+  const will=[["Stated attitude",(k.att-1)/4*35,35],["Experience",(k.exp-1)/4*20,20],["Said they would",(k.fall-1)/3*25,25],[k.past?"Actually did":"Actually did (no history: uses “said”)",k.past?(k.past-1)/3*20:(k.fall-1)/3*20,20]];
+  const C1=cap.reduce((s,x)=>s+x[1],0),W1=will.reduce((s,x)=>s+x[1],0),P=Math.min(C1,W1);
+  const bands=[[25,"Conservative",[10,25]],[45,"Moderately conservative",[25,40]],[65,"Balanced",[40,60]],[80,"Growth",[60,75]],[101,"Aggressive",[75,90]]],b=bands.find(x=>P<x[0]);let eq=b[2].slice();if(k.hz<3)eq=[0,Math.min(eq[1],20)];
+  $("#ky-bars").innerHTML=barRow("Capacity",C1/100,"var(--info)",C1.toFixed(0)+" / 100")+barRow("Willingness",W1/100,"var(--warn)",W1.toFixed(0)+" / 100")+barRow("Risk profile",P/100,"var(--brass)",P.toFixed(0)+" / 100");
+  $("#ky-stats").innerHTML=`<div class="stat"><small>Risk profile</small><b style="font-size:17px">${b[1]}</b></div><div class="stat"><small>Indicative equity range</small><b>${eq[0]}–${eq[1]}%</b>${k.hz<3?"<small>capped: horizon under 3 years</small>":""}</div><div class="stat"><small>Set by</small><b style="font-size:17px">${C1<W1?"Capacity":W1<C1?"Willingness":"Both"}</b><small>the lower score governs</small></div>`;
+  const fl=[];if(k.att>=4&&(k.past&&k.past<=2))fl.push(`<b>Stated vs revealed tolerance (TP8).</b> The client calls themselves ${k.att===5?"aggressive":"growth-seeking"} but ${k.past===1?"exited completely":"cut exposure"} in a real correction. Behaviour is the better evidence: weight what they did over what they say, explain drawdowns in rupees before investing, and start below the stated level.`);
+  if(k.att>=4&&k.fall>=3&&k.past===1)fl.push(`<b>The questionnaire answer (“${KYF[8][3].find(o=>o[0]===k.fall)[1].toLowerCase()}”) contradicts their actual behaviour.</b> Hypothetical questions overstate tolerance; use past behaviour, loss-framed questions and a trial period.`);
+  if(C1-W1>25)fl.push(k.att<=2&&k.past&&k.past<=2?`<b>Willingness well below capacity (TP4).</b> Their finances could carry more risk, but recent losses have made them cautious. Risk tolerance is not fixed: re-profile after losses, educate rather than push, and consider phased re-entry towards the strategic mix.`:`<b>Willingness well below capacity.</b> Their finances could carry more risk than they are comfortable with. Do not push: the portfolio follows willingness, and education over time may close the gap.`);
+  if(W1-C1>25)fl.push(`<b>Wants more risk than they can afford.</b> A short horizon, thin buffers or heavy obligations limit capacity; the portfolio should follow capacity, whatever the appetite.`);
+  if(k.buf<3)fl.push(`<b>Emergency fund under 3 months.</b> Build liquidity before adding market risk.`);
+  $("#ky-flags").innerHTML=fl.map(x=>`<div class="flag">${x}</div>`).join("");
+  $("#ky-note").innerHTML=`A scientific profile combines <b>capacity</b> (objective: horizon, income, buffers, obligations) and <b>willingness</b> (subjective: attitude, experience and, above all, behaviour). This client scores ${C1.toFixed(0)} and ${W1.toFixed(0)}; the portfolio follows the lower, ${P.toFixed(0)}. Re-run the profile after life events and big market moves (1.7).`+(kyP&&KYP[kyP]?` <i>Preset: ${KYP[kyP][0]}.</i>`:"");
+  $("#ky-steps").innerHTML=`<div><b>Capacity</b> · ${cap.map(x=>`${x[0]} ${x[1].toFixed(1)}/${x[2]}`).join(" · ")}</div><div><b>Willingness</b> · ${will.map(x=>`${x[0]} ${x[1].toFixed(1)}/${x[2]}`).join(" · ")}</div><div style="color:var(--muted)">An illustrative scoring model for learning; real profiling uses validated questionnaires (Chapter 4).</div>`;
+  $("#ky-title").textContent=kyP&&KYP[kyP]?KYP[kyP][0]:"Build a profile";store.set("ky",KY);store.set("kyp",kyP)}
+$("#ky-form").addEventListener("input",e=>{const el=e.target.closest("[data-k]");if(!el)return;KY[el.dataset.k]=parse(el.value);kyP="";calcKY()});
+$("#ky-pre").addEventListener("click",e=>{const b=e.target.closest("[data-kp]");if(!b)return;const p=b.dataset.kp;KY=Object.assign({},KY0,p==="_"?{}:KYP[p][1]);kyP=p==="_"?"":p;kyPut();calcKY()});
+$("#ky-dims").innerHTML=[["1.1","Personalized planning","Distinct aspirations need tailored strategies."],["1.2","Risk management","Match the portfolio to comfort with fluctuations."],["1.3","Regulatory compliance","AML and KYC: collect, verify, maintain."],["1.4","Trust and relationships","Understanding builds confidence and loyalty."],["1.5","Effective goal setting","Clear, measurable goals create accountability."],["1.6","Efficient allocation","Suggest only relevant products."],["1.7","Adaptability to life changes","Anticipate marriage, children, career moves."],["1.8","Client experience","Clients who feel understood stay."]].map(d=>`<div><span class="mono" style="font-size:11px;color:var(--brass-ink)">${d[0]}</span><b>${d[1]}</b><span style="color:var(--muted)">${d[2]}</span></div>`).join("");
+$("#ky-cmt").innerHTML=C("kycr");kyPut();calcKY();
+
+/* ================= ASSET EXPLORER ================= */
+const AS=[
+ ["sav","Savings account","2.1",1,1,5,0,["inc"],"Instant liquidity with modest, bank-specific interest.",null],
+ ["fd","Fixed deposit","2.1",1,2,3,0.25,["inc","pro"],"Fixed tenure, assured return; may be closed early subject to the bank's terms and penalty.","bank"],
+ ["rd","Recurring deposit","2.1",1,2,3,0.5,["inc"],"Regular small deposits at a fixed rate.",null],
+ ["ppf","PPF","2.1–2.2",1,2,1,15,["tax","pro"],"Government small-savings scheme through post offices and banks; Section 80C (old regime).","bank"],
+ ["nsc","NSC","2.1",1,2,1,5,["tax"],"Fixed-return certificate with tax deduction.",null],
+ ["ssy","Sukanya Samriddhi","2.1–2.2",1,2,1,15,["tax"],"Long-term scheme for a girl child.",null],
+ ["scss","SCSS","2.1–2.2",1,2,2,5,["inc","tax"],"Government-backed, interest-bearing option for eligible senior citizens; rate notified periodically.","bank"],
+ ["gsec","G-Secs / SDLs","2.3",2,2,3,3,["inc","pro"],"Very low sovereign credit risk, but exposed to interest-rate and market-price risk.","fi"],
+ ["corp","Corporate bonds","2.3",3,3,2,3,["inc"],"Issued by PSUs, banks, municipalities and companies; risk varies with the issuer.",null],
+ ["conv","Convertible bonds","2.3",3,3,2,3,["inc","gro"],"Bonds convertible into equity.",null],
+ ["sgb","Sovereign Gold Bonds","2.3",3,3,2,5,["pro","inc"],"Interest plus gold-price exposure; fresh issues discontinued, existing bonds trade.","fi"],
+ ["frsb","Floating Rate Savings Bonds","2.3",1,2,1,7,["inc"],"Rate resets periodically with the notified benchmark; less sensitive to rate changes.","fi"],
+ ["tbill","Treasury Bills","2.4",1,1,4,0,["pro"],"91, 182 or 364 days; negligible sovereign credit risk.","mm"],
+ ["cd","Certificates of Deposit","2.4",1,2,3,0,["inc"],"Bank-issued, up to one year; institutional and HNI investors.","mm"],
+ ["cp","Commercial Paper","2.4",2,2,3,0,["inc"],"Unsecured company debt up to one year; higher yield, moderate risk.","mm"],
+ ["eq","Direct equity","2.5",4,5,4,7,["gro"],"Ownership stake; growth and dividends, with high volatility.","eq"],
+ ["gold","Precious metals","2.6",3,3,4,5,["pro"],"Gold as a hedge against inflation and uncertainty; others industrial.","eq"],
+ ["comm","Base, energy and agri commodities","2.6",5,4,3,3,["gro"],"Cyclical and volatile; driven by economy, geopolitics and climate.","eq"],
+ ["re","Physical real estate","2.7",3,3,1,10,["inc","gro","pro"],"Rent and appreciation; large ticket, maintenance costs, illiquid.","re"],
+ ["reit","REITs and InvITs","2.7",3,3,3,5,["inc"],"Listed trusts distributing rental or infrastructure cash flows.","re"],
+ ["der","Derivatives","2.8",5,5,4,0,["pro","gro"],"Forwards, futures, options, swaps: hedging, speculation, leverage.","oth"],
+ ["art","Art and collectibles","2.9",4,3,1,10,["gro"],"Scarce, illiquid, valued by rarity and history.","oth"],
+ ["mf","Equity mutual funds","2.10",4,4,4,5,["gro"],"Professionally managed, diversified pools.",null],
+ ["etf","Index funds and ETFs","2.10",4,4,5,5,["gro"],"Low-cost benchmark tracking; ETFs trade on exchanges.","oth"],
+ ["elss","ELSS","2.10",4,4,2,3,["tax","gro"],"Equity funds with Section 80C benefit (old regime) and a three-year lock-in.",null],
+ ["life","Life insurance","2.11",1,1,1,10,["pro"],"Protects dependants; endowment plans add savings.","ins"],
+ ["ann","Annuities","2.11",1,2,1,10,["inc"],"Convert a lump sum (or contributions) into an income stream.","ins"],
+ ["ulip","ULIPs","2.11",3,3,1,5,["gro","tax","pro"],"Insurance plus market-linked investment.","ins"],
+ ["pe","Private equity","2.12",5,5,1,7,["gro"],"Stakes in private companies; long lock-ups.","ins"],
+ ["hf","Hedge funds","2.12",5,4,2,3,["gro"],"Leverage, derivatives, short selling; for accredited investors.",null],
+ ["cry","Cryptocurrencies","2.12",5,5,4,5,["gro"],"Highly volatile digital assets; regulatory approval varies by country.","ins"],
+ ["sp","Structured products (MLDs)","2.12",3,3,2,3,["gro","pro"],"Bond plus option combinations for tailored payoffs.",null]];
+const PUR={inc:"Income",gro:"Growth",pro:"Protection",tax:"Tax saving"};
+let AF=Object.assign({h:"10",r:3,l:"1",i:"any",sel:"fd"},store.get("af",{}));
+const pip=n=>"●".repeat(n)+"<span style=\"opacity:.25\">"+"●".repeat(5-n)+"</span>";
+function fits(a){return a[3]<=+AF.r&&a[6]<=+AF.h&&a[5]>=+AF.l&&(AF.i==="any"||a[7].includes(AF.i))}
+function calcAS(){$("#as-h").value=AF.h;$("#as-r").value=AF.r;$("#as-l").value=AF.l;$("#as-i").value=AF.i;$("#as-rv").textContent=AF.r+" / 5";
+  const ok=AS.filter(fits);
+  let g=`<div style="display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:3px;font-size:11px">`;
+  for(let y=5;y>=1;y--){g+=`<div style="writing-mode:vertical-rl;transform:rotate(180deg);color:var(--muted);text-align:center;font-family:var(--f-mono);font-size:10px">${y===5?"high":y===1?"low":""}</div>`;for(let x=1;x<=5;x++){const it=AS.filter(a=>a[3]===x&&a[4]===y);g+=`<div style="background:var(--soft);border-radius:6px;min-height:54px;padding:4px;display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start">${it.map(a=>`<button data-as="${a[0]}" style="border:1px solid ${a[0]===AF.sel?"var(--ink)":"transparent"};border-radius:5px;padding:2px 5px;font-size:10.5px;cursor:pointer;line-height:1.25;background:${fits(a)?"var(--brass)":"var(--line)"};color:${fits(a)?"#fff":"var(--muted)"};text-align:left">${a[1].replace(/ \(.*\)/,"")}</button>`).join("")}</div>`}}
+  g+=`<div></div>${[1,2,3,4,5].map(x=>`<div style="text-align:center;color:var(--muted);font-family:var(--f-mono);font-size:10px">${x===1?"low risk":x===5?"high risk":x}</div>`).join("")}</div><div style="font-size:11.5px;color:var(--muted);margin-top:4px">Vertical: return potential · Horizontal: risk</div>`;
+  $("#as-sc").innerHTML=g;
+  $("#as-tbl").innerHTML=`<thead><tr><th>Instrument</th><th>§</th><th>Risk</th><th>Return potential</th><th>Liquidity</th><th>Min. horizon</th><th>Purpose</th><th>Fits?</th></tr></thead><tbody>${AS.map(a=>`<tr data-as="${a[0]}" class="${fits(a)?"":"off"}${a[0]===AF.sel?" sel":""}"><td><b>${a[1]}</b></td><td class="mono">${a[2]}</td><td class="pips">${pip(a[3])}</td><td class="pips">${pip(a[4])}</td><td class="pips">${pip(a[5])}</td><td class="mono">${a[6]?a[6]+" yr":"any"}</td><td>${a[7].map(p=>PUR[p]).join(", ")}</td><td>${fits(a)?"✓":"–"}</td></tr>`).join("")}</tbody>`;
+  const a=AS.find(x=>x[0]===AF.sel)||AS[0],why=[];if(a[3]>+AF.r)why.push(`risk ${a[3]} is above the limit of ${AF.r}`);if(a[6]>+AF.h)why.push(`needs at least ${a[6]} years`);if(a[5]<+AF.l)why.push("not liquid enough");if(AF.i!=="any"&&!a[7].includes(AF.i))why.push(`not a ${PUR[AF.i].toLowerCase()} instrument`);
+  $("#as-det").innerHTML=`<div class="eyebrow">§${a[2]} · selected</div><h3 style="font-size:18px">${a[1]}</h3><p style="font-size:14px">${a[8]}</p><div style="font-size:13px;display:grid;gap:2px"><span>Risk <span class="pips">${pip(a[3])}</span></span><span>Return potential <span class="pips">${pip(a[4])}</span></span><span>Liquidity <span class="pips">${pip(a[5])}</span></span></div><p style="font-size:13.5px;color:${why.length?"var(--bad)":"var(--ok)"}"><b>${why.length?"Does not fit: "+why.join("; "):"Fits this client's constraints"}.</b></p>${a[9]?C(a[9]):""}<a href="#learn" data-jump="${S.find(s=>s.num.startsWith(a[2].split("–")[0].split(".").slice(0,2).join(".")))?.id||"s-s2"}" style="color:var(--brass-ink);font-weight:600;font-size:13.5px">Read §${a[2]} →</a>`;
+  const byP={};ok.forEach(x=>x[7].forEach(p=>{(byP[p]=byP[p]||[]).push(x[1])}));
+  $("#as-note").innerHTML=`<b>${ok.length} of ${AS.length}</b> instruments fit. ${ok.length?Object.entries(byP).map(([p,l])=>`${PUR[p]}: ${l.slice(0,4).join(", ")}${l.length>4?"…":""}`).join(" · ")+".":"Relax a constraint: nothing fits all of them."} Selection is only half the job; Step 4 decides how much of each (Allocation Lab).`;
+  store.set("af",AF)}
+["as-h","as-l","as-i"].forEach(id=>$("#"+id).addEventListener("change",e=>{AF[id.slice(3)]=e.target.value;calcAS()}));
+$("#as-r").addEventListener("input",e=>{AF.r=+e.target.value;calcAS()});
+$("#v-assets").addEventListener("click",e=>{const b=e.target.closest("[data-as]");if(b){AF.sel=b.dataset.as;calcAS()}});
+calcAS();
+
+/* ================= ALLOCATION LAB ================= */
+const IAAP={crash:["Crash then recovery",[-30,10,15,12,10]],bull:["Long bull run",[15,18,12,20,10]],chop:["Choppy, ends flat",[-15,20,-10,15,-5]],slide:["Prolonged fall",[-12,-18,-10,-8,5]]};
+const ALLOC={
+ div:{tab:["Diversification","Correlation","Why spread"],e:"Types of asset allocation · diversification",t:"Two assets, one portfolio: what correlation does to risk",
+  f:[["r1","Equity expected return %",12,"p"],["s1","Equity volatility %",18,"p"],["r2","Bond expected return %",7,"p"],["s2","Bond volatility %",5,"p"],["rho","Correlation (−1 to +1)",0.1,"p"],["w","Equity weight %",60,"p"]],
+  pre:{tp3:["TP3: a long bull market",{r1:18,s1:22,r2:7,s2:5,rho:0.2,w:50}],neg:["Negative correlation",{r1:12,s1:18,r2:7,s2:5,rho:-0.5,w:60}]},
+  c:v=>{const w=v.w/100,rho=Math.max(-1,Math.min(1,v.rho)),vol=(w,r)=>Math.sqrt((w*v.s1)**2+((1-w)*v.s2)**2+2*w*(1-w)*r*v.s1*v.s2),rp=w*v.r1+(1-w)*v.r2,sp=vol(w,rho),lin=w*v.s1+(1-w)*v.s2;
+   const ws=xs(0,100,2);let mv=1e9,mw=0;ws.forEach(x=>{const s=vol(x/100,rho);if(s<mv){mv=s;mw=x}});
+   return{st:[["Portfolio return",rp.toFixed(2)+"%",`all equity: ${v.r1}%`],["Portfolio volatility",sp.toFixed(2)+"%",`weighted average: ${lin.toFixed(2)}%`,"var(--brass-ink)"],["Risk removed by diversification",(lin-sp).toFixed(2)+" pts",`lowest risk at ${mw}% equity: ${mv.toFixed(2)}%`,"var(--ok)"]],
+    ch:[[[-0.5,0,0.5,1].map((r,i)=>({pts:ws.map(x=>[x,vol(x/100,r)]),c:["var(--ok)","var(--info)","var(--warn)","var(--muted)"][i],dash:r===1?1:0,n:"ρ = "+r})),{pts:ws.map(x=>[x,vol(x/100,rho)]),c:"var(--brass)",w:3,n:"Your ρ = "+rho},{pts:[[v.w,sp]],c:"var(--ink)",dots:1}].flat(),{yf:x=>x.toFixed(0)+"%",label:"Portfolio volatility by equity weight",xstep:20,xf:x=>x+"% eq",h:230,y0:0}],
+    sp:[`σ<sub>p</sub> = √(w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂) = √(${(w*v.s1).toFixed(2)}² + ${((1-w)*v.s2).toFixed(2)}² + 2 × ${(w*v.s1).toFixed(2)} × ${((1-w)*v.s2).toFixed(2)} × ${rho}) = <b>${sp.toFixed(2)}%</b>`,`Only at ρ = +1 is portfolio risk the weighted average; any correlation below +1 removes some risk (MCQ 13).`],
+    nt:`Compared with 100% equity, this mix gives up ${(v.r1-rp).toFixed(2)} points of expected return to cut volatility from ${v.s1}% to ${sp.toFixed(2)}%. In a long bull market the concentrated strategy will win (TP3); diversification is insurance against the market you did not forecast, and its value shows up in drawdowns, not rallies.`,cm:["alloc"]}}},
+ saa:{tab:["SAA + TAA","Policy mix","Strategic & tactical"],e:"Strategic and tactical asset allocation",t:"A long-term policy mix, with a temporary tilt",
+  f:[["eq","SAA equity %",60,"p"],["dt","SAA debt %",30,"p"],["gd","SAA gold %",10,"p"],["tl","TAA tilt to equity (points, + or −)",5,"p"],["fr","Tilt funded from","dt","s",[["dt","Debt"],["gd","Gold"]]],["bd","Allowed band around SAA (± points)",10,"p"],["re","Equity return %",12,"p"],["rd","Debt return %",7,"p"],["rg","Gold return %",8,"p"]],
+  c:v=>{const tot=v.eq+v.dt+v.gd,saa={eq:v.eq,dt:v.dt,gd:v.gd},taa={eq:v.eq+v.tl,dt:v.dt,gd:v.gd};taa[v.fr]-=v.tl;const R={eq:v.re,dt:v.rd,gd:v.rg},er=m=>(m.eq*R.eq+m.dt*R.dt+m.gd*R.gd)/100,inB=k=>Math.abs(taa[k]-saa[k])<=v.bd+1e-9,ok=["eq","dt","gd"].every(inB)&&taa[v.fr]>=0,N={eq:"Equity",dt:"Debt",gd:"Gold"};
+   return{st:[["SAA expected return",er(saa).toFixed(2)+"%",Math.abs(tot-100)>0.01?`weights sum to ${tot}%, not 100%`:"the long-term anchor",Math.abs(tot-100)>0.01?"var(--bad)":""],["With the TAA tilt",er(taa).toFixed(2)+"%",`${pf(er(taa)-er(saa))} if the view is right`],["Within the policy bands?",ok?"Yes":"No",ok?"tilt is a temporary deviation":"tilt breaches the band",ok?"var(--ok)":"var(--bad)"]],
+    tb:[["Asset","SAA","TAA","Band","Expected return"],["eq","dt","gd"].map(k=>[N[k],saa[k]+"%",`<b>${taa[k]}%</b>`,`${Math.max(0,saa[k]-v.bd)}–${saa[k]+v.bd}%`,R[k]+"%"])],
+    sp:[`SAA return = Σ weight × return = <b>${er(saa).toFixed(2)}%</b>`,`TAA moves ${Math.abs(v.tl)} points ${v.tl>=0?"into":"out of"} equity ${v.tl>=0?"from":"into"} ${N[v.fr].toLowerCase()}: ${er(taa).toFixed(2)}%`],
+    nt:`SAA is the baseline built from long-run returns, volatility and correlations, aligned with life stage and targets. TAA allows a temporary deviation within pre-agreed bands to exploit a valuation view or protect the downside, and must be reversed when the view expires. A tilt outside the bands is a change of strategy and needs a revised SAA, documented with the client.`,cm:[]}}},
+ iaa:{tab:["IAA","Floor","Insured allocation"],e:"Insured asset allocation (IAA)",t:"Participate in gains, protect a floor",
+  f:[["v","Portfolio (₹)",1000000,"m"],["fl","Floor value (₹)",800000,"m"],["m","Multiplier",3,"p"],["rb","Safe asset return %",7,"p"],["sc","Equity path (5 years)","crash","s",[["crash","Crash then recovery: −30, +10, +15, +12, +10"],["bull","Long bull run: +15, +18, +12, +20, +10"],["chop","Choppy, ends flat: −15, +20, −10, +15, −5"],["slide","Prolonged fall: −12, −18, −10, −8, +5"]],1]],
+  c:v=>{const P=IAAP[v.sc][1];let V=v.v,Ve=v.v,Vm=v.v,mn=V;const rows=[],a=[[0,V]],b=[[0,Ve]],c=[[0,Vm]];
+   P.forEach((r,i)=>{const E=Math.max(0,Math.min(V,v.m*(V-v.fl))),D=V-E;V=E*(1+r/100)+D*(1+v.rb/100);Ve*=1+r/100;Vm=Vm*0.6*(1+r/100)+Vm*0.4*(1+v.rb/100);mn=Math.min(mn,V);rows.push([`Year ${i+1}`,pf(r),inr(E)+` (${P2(E/(E+D),0)})`,inr(V),inr(Math.max(0,V-v.fl))]);a.push([i+1,V]);b.push([i+1,Ve]);c.push([i+1,Vm])});
+   return{st:[["IAA after 5 years",inr(V),`lowest point ${inr(mn)}`,mn>=v.fl?"var(--ok)":"var(--bad)"],["100% equity",inr(Ve),`fixed 60/40: ${inr(Vm)}`],["Floor held?",mn>=v.fl?"Yes":"No",`floor ${inr(v.fl)}`,mn>=v.fl?"var(--ok)":"var(--bad)"]],
+    ch:[[{pts:[[0,v.fl],[5,v.fl]],c:"var(--bad)",dash:1,n:"Floor"},{pts:b,c:"var(--muted)",n:"100% equity"},{pts:c,c:"var(--info)",n:"Fixed 60/40"},{pts:a,c:"var(--brass)",w:3,dots:1,n:"Insured allocation"}],{yf:yM,label:"Insured allocation against alternatives",xstep:1,xf:x=>x?"Y"+x:"0",h:230}],
+    tb:[["Year","Equity return","Equity exposure at start","Portfolio at end","Cushion over floor"],rows],
+    sp:[`Equity exposure = multiplier × (portfolio − floor) = ${v.m} × (${nf(v.v)} − ${nf(v.fl)}) = <b>${inr(Math.min(v.v,v.m*(v.v-v.fl)))}</b> in year 1; the rest sits in the safe asset.`,`As the portfolio approaches the floor, exposure shrinks towards zero; as it rises, exposure grows.`],
+    nt:`The insured allocation keeps the floor in a crash and still participates when markets recover, but it buys high and sells low by design: in a choppy market it can lag a fixed mix. Annual rebalancing here; a gap larger than 1 ÷ multiplier (${P2(1/v.m,0)}) between reviews could breach the floor (Chapter 8, §8.3.5).`,cm:[]}}},
+ cs:{tab:["Core–satellite","Core + alpha","Cost vs skill"],e:"Core–satellite allocation",t:"Do the satellites earn their cost?",
+  f:[["v","Portfolio (₹)",1000000,"m"],["cw","Core %",70,"p"],["cr","Core gross return %",12,"p"],["cc","Core cost %",0.2,"p"],["sr","Satellite gross return %",14,"p"],["sc2","Satellite cost %",1.5,"p"],["y","Years",15,"p"]],
+  c:v=>{const w=v.cw/100,cn=v.cr-v.cc,sn=v.sr-v.sc2,bl=w*cn+(1-w)*sn,be=cn+v.sc2,ys=xs(0,v.y,1);
+   return{st:[["Blended net return",bl.toFixed(2)+"%",`core ${cn.toFixed(2)}% · satellites ${sn.toFixed(2)}%`],["All-core alternative",cn.toFixed(2)+"%",`${pf(bl-cn)} a year`,bl>=cn?"var(--ok)":"var(--bad)"],["Break-even satellite return",be.toFixed(2)+"% gross",`to match the core after costs`]],
+    ch:[[{pts:ys.map(t=>[t,v.v*q_(cn/100,t)]),c:"var(--muted)",dash:1,n:"All core"},{pts:ys.map(t=>[t,v.v*q_(bl/100,t)]),c:"var(--brass)",w:3,n:"Core–satellite"}],{yf:yM,label:"Growth of the two approaches",xstep:v.y>10?5:1,h:220}],
+    sp:[`Blended = ${v.cw}% × ${cn.toFixed(2)}% + ${100-v.cw}% × ${sn.toFixed(2)}% = <b>${bl.toFixed(2)}%</b>`,`After ${v.y} years: ${inr(v.v*q_(bl/100,v.y))} against ${inr(v.v*q_(cn/100,v.y))} all-core (${sgn(v.v*q_(bl/100,v.y)-v.v*q_(cn/100,v.y))}).`],
+    nt:`The core (typically 60–80%) delivers market returns cheaply; the satellites (20–40%) must beat the core by more than their extra cost (${(v.sc2-v.cc).toFixed(2)} points) just to break even. Satellites also add diversification (gold, international, REITs), which can justify them even without excess return.`,cm:["alloc"]}}}
+};
+const AL=mountLab("#al-tabs","#al-body",ALLOC,"alloc");
+
+/* ================= MEASURE & REBALANCE ================= */
+const MEAS={
+ ret:{tab:["5.1–5.3","Returns & ratios","Absolute, relative, risk-adjusted"],e:"Step 5 · performance measurement",t:"From absolute return to risk-adjusted skill",bk:"₹10,00,000 → ₹11,50,000 is a 15% absolute return",
+  f:[["b","Value at start (₹)",1000000,"m"],["e","Value at end (₹)",1150000,"m"],["inc","Income received (₹)",0,"m"],["bm","Benchmark return %",10,"p"],["rf","Risk-free rate %",6.5,"p"],["sd","Portfolio volatility %",12,"p"],["bsd","Benchmark volatility %",14,"p"],["beta","Portfolio beta",0.9,"p"],["dd","Downside deviation %",8,"p"]],
+  pre:{rel:["§5.2: 12% vs 10%",{b:1000000,e:1120000,inc:0,bm:10,rf:6.5,sd:12,bsd:14,beta:0.9,dd:8}],tp7:["TP7: 14% vs 16%",{b:1000000,e:1140000,inc:0,bm:16,rf:6.5,sd:8,bsd:16,beta:0.5,dd:5}]},
+  c:v=>{const R=(v.e-v.b+v.inc)/v.b*100,ex=R-v.bm,sh=(R-v.rf)/v.sd,shb=(v.bm-v.rf)/v.bsd,tr=(R-v.rf)/v.beta,al=R-(v.rf+v.beta*(v.bm-v.rf)),so=(R-v.rf)/v.dd;
+   return{st:[["Absolute return",R.toFixed(2)+"%",`(${nf(v.e)} − ${nf(v.b)}${v.inc?" + "+nf(v.inc):""}) ÷ ${nf(v.b)}`],["Excess over benchmark",pf(ex),ex>=0?"outperformed":"underperformed",ex>=0?"var(--ok)":"var(--bad)"],["Sharpe ratio",sh.toFixed(2),`benchmark ${shb.toFixed(2)}`,sh>=shb?"var(--ok)":"var(--bad)"]],
+    tb:[["Measure","Formula","Value","Reading"],[["Sharpe","(R − Rf) ÷ σ",sh.toFixed(3),sh>=shb?"more return per unit of total risk than the benchmark":"less return per unit of total risk"],["Treynor","(R − Rf) ÷ β",tr.toFixed(2),`benchmark (β = 1): ${(v.bm-v.rf).toFixed(2)}`],["Jensen's alpha","R − [Rf + β(Rm − Rf)]",pf(al),al>=0?"beat what its beta predicts":"fell short of what its beta predicts"],["Sortino","(R − Rf) ÷ downside deviation",so.toFixed(2),"penalises only bad volatility"]]],
+    sp:[`Excess return ${pf(ex)} is not alpha. Alpha adjusts for beta: ${R.toFixed(2)} − [${v.rf} + ${v.beta} × (${v.bm} − ${v.rf})] = <b>${pf(al)}</b>.`],
+    nt:ex<0&&sh>shb?`The portfolio <b>trailed the benchmark</b> by ${Math.abs(ex).toFixed(2)} points but earned <b>more return per unit of risk</b> (Sharpe ${sh.toFixed(2)} vs ${shb.toFixed(2)}) and a positive alpha. Relative return alone would call this a failure; risk-adjusted measures say the opposite (TP7).`:`Absolute return answers “how much?”; relative return answers “compared with what?”; risk-adjusted measures answer “at what risk?”. A comprehensive evaluation needs all three.`,cm:["perf"]}}},
+ tw:{tab:["5.4","TWROR vs MWROR","Manager vs investor"],e:"Step 5.4 · time-weighted vs money-weighted",t:"Same portfolio, two different returns",
+  f:[["v0","Invested at start (₹)",1000000,"m"],["r1","Year 1 return %",20,"p"],["cf","Added at end of year 1 (₹, − to withdraw)",1000000,"m"],["r2","Year 2 return %",-10,"p"]],
+  pre:{wd:["Withdrawal before a good year",{v0:1000000,r1:-10,cf:-500000,r2:25}]},
+  c:v=>{const V1=v.v0*(1+v.r1/100),V1b=V1+v.cf,V2=V1b*(1+v.r2/100),tw=Math.sqrt((1+v.r1/100)*(1+v.r2/100))-1,mw=irr([[0,-v.v0],[1,-v.cf],[2,V2]]),gain=V2-v.v0-v.cf;
+   return{st:[["TWROR (a year)",P2(tw),"evaluates the manager"],["MWROR (a year)",P2(mw),"the investor's experience",mw<tw?"var(--bad)":"var(--ok)"],["Investor's rupee gain",sgn(gain),`ending value ${inr(V2)}`]],
+    tb:[["Point","Value before flow","Cash flow","Value after"],[["Start","–",inr(v.v0),inr(v.v0)],["End of year 1",inr(V1),sgn(v.cf),inr(V1b)],["End of year 2",inr(V2),"–",inr(V2)]]],
+    sp:[`TWROR chain-links the sub-period returns, ignoring flows: √[(1 + ${v.r1}%) × (1 + ${v.r2}%)] − 1 = <b>${P2(tw)}</b>`,`MWROR is the IRR of the investor's flows: −${nf(v.v0)} today, ${v.cf>=0?"−":"+"}${nf(Math.abs(v.cf))} in a year, +${nf(V2)} in two years → <b>${P2(mw)}</b>`],
+    nt:`The manager's skill is the same either way, so judge the manager on TWROR. The ${mw<tw?"lower":"higher"} MWROR reflects the <i>timing</i> of the client's own ${v.cf>=0?"addition":"withdrawal"}${v.cf>0&&v.r2<v.r1?", made just before the weaker period":v.cf<0&&v.r2>v.r1?", made just before the stronger period":v.cf>0?", made just before the stronger period":", made just before the weaker period"}. A client report should show both, and explain the gap.`,cm:["perf"]}}},
+ rb:{tab:["Step 6","Drift & rebalance","Restore the target"],e:"Step 6 · revision and rebalancing",t:"How far does the mix drift, and what does fixing it cost?",
+  f:[["v","Portfolio (₹)",1000000,"m"],["w","Target equity %",60,"p"],["re","Equity return since last review %",25,"p"],["rd","Debt return %",6,"p"],["bd","Rebalancing band (± points)",5,"p"],["tc","Cost of trading (% of traded value, incl. tax)",0.5,"p"]],
+  c:v=>{const E=v.v*v.w/100*(1+v.re/100),D=v.v*(1-v.w/100)*(1+v.rd/100),V=E+D,ew=E/V*100,dr=ew-v.w,tr=Math.abs(E-V*v.w/100),act=Math.abs(dr)>v.bd,rs=xs(-40,60,2),wt=r=>{const e=v.w*(1+r/100),d=(100-v.w)*(1+v.rd/100);return e/(e+d)*100};
+   return{st:[["Equity weight now",ew.toFixed(1)+"%",`target ${v.w}%`],["Drift",pf(dr).replace("%"," pts"),act?`outside the ±${v.bd} band`:`inside the ±${v.bd} band`,act?"var(--bad)":"var(--ok)"],[act?"Rebalance":"No trade needed",act?`${dr>0?"Sell":"Buy"} ${inr(tr)}`:"–",act?`equity; cost ≈ ${inr(tr*v.tc/100)}`:"monitor"]],
+    ch:[[{pts:rs.map(r=>[r,v.w+v.bd]),c:"var(--line)",dash:1,n:"Band"},{pts:rs.map(r=>[r,v.w-v.bd]),c:"var(--line)",dash:1},{pts:rs.map(r=>[r,wt(r)]),c:"var(--brass)",w:3,n:"Equity weight after the move"},{pts:[[v.re,ew]],c:"var(--ink)",dots:1}],{yf:x=>x.toFixed(0)+"%",label:"Equity weight by equity return",xstep:20,xf:x=>(x>0?"+":"")+x+"%",h:220}],
+    sp:[`Equity ${inr(v.v*v.w/100)} × (1 + ${v.re}%) = ${inr(E)} · Debt ${inr(v.v*(1-v.w/100))} × (1 + ${v.rd}%) = ${inr(D)} · Total ${inr(V)}`,`Target equity = ${v.w}% × ${inr(V)} = ${inr(V*v.w/100)} → ${dr>0?"sell":"buy"} <b>${inr(tr)}</b> of equity`],
+    nt:`Rebalancing restores the risk the client chose, preserves diversification and promotes discipline by trimming what has become overweight. A band avoids paying costs and taxes for small drifts; scientific rebalancing checks that the benefit outweighs the cost. Revision (6.1) is different: it changes the target itself after a life, goal, tax or market-regime change.`,cm:["reb"]}}},
+ goal:{tab:["Step 7 · TP5, TP7","Goal report","Relative vs goal-based"],e:"Step 7 · client reporting · TP5 and TP7",t:"Is the client on track? Report against the goal first",
+  f:[["v","Portfolio today (₹)",5000000,"m"],["g","Goal amount (₹)",14000000,"m"],["y","Years to goal",12,"p"],["pr","Portfolio return %",14,"p"],["bm","Benchmark return %",16,"p"],["ps","Portfolio volatility %",8,"p"],["bs","Benchmark volatility %",16,"p"],["rf","Risk-free rate %",6.5,"p"]],
+  pre:{tp5:["TP5: lags, but funds the goal",{v:5000000,g:14000000,y:12,pr:10,bm:12,ps:9,bs:15,rf:6.5}]},
+  c:v=>{const req=Math.pow(v.g/v.v,1/v.y)-1,proj=v.v*q_(v.pr/100,v.y),fund=proj/v.g,sh=(v.pr-v.rf)/v.ps,shb=(v.bm-v.rf)/v.bs,ys=xs(0,v.y,1);
+   return{st:[["Return the goal requires",P2(req),`${inr(v.v)} → ${inr(v.g)} in ${v.y} years`],["Goal funded at this pace",P2(fund,0),`projected ${cr(proj)}`,fund>=1?"var(--ok)":"var(--bad)"],["Sharpe: portfolio vs benchmark",`${sh.toFixed(2)} vs ${shb.toFixed(2)}`,`return ${v.pr}% vs ${v.bm}%`,sh>=shb?"var(--ok)":"var(--bad)"]],
+    ch:[[{pts:ys.map(t=>[t,v.v*q_(req,t)]),c:"var(--ok)",dash:1,n:"Path the goal requires"},{pts:ys.map(t=>[t,v.v*q_(v.bm/100,t)]),c:"var(--muted)",n:"At benchmark return"},{pts:ys.map(t=>[t,v.v*q_(v.pr/100,t)]),c:"var(--brass)",w:3,n:"At portfolio return"}],{yf:yM,label:"Progress towards the goal",xstep:v.y>10?2:1,h:220}],
+    sp:[`Required return = (${nf(v.g)} ÷ ${nf(v.v)})<sup>1/${v.y}</sup> − 1 = <b>${P2(req)}</b>`,`Sharpe: (${v.pr} − ${v.rf}) ÷ ${v.ps} = ${sh.toFixed(2)} · benchmark (${v.bm} − ${v.rf}) ÷ ${v.bs} = ${shb.toFixed(2)}`],
+    nt:`${v.pr>=req*100?`The portfolio earns ${(v.pr-req*100).toFixed(1)} points more than the goal needs`:`The portfolio earns ${(req*100-v.pr).toFixed(1)} points less than the goal needs`}${v.pr<v.bm?`, even though it trails the benchmark by ${(v.bm-v.pr).toFixed(1)}`:""}${sh>=shb?", and with better risk-adjusted return":""}. <b>The reporting mistake</b> is to lead with the benchmark. A goal-based report first answers “are we on track?” (funded ratio, required vs achieved return, risk taken), then shows the benchmark for context. Success is funding the client's life goals at an acceptable risk, not beating an index.`,cm:["rep"]}}}
+};
+const ME=mountLab("#me-tabs","#me-body",MEAS,"meas");
+
+/* ================= LOADERS ================= */
+LOADERS.allocate=k=>{if(k==="tp3")AL.set("div","tp3")};
+LOADERS.kycr=k=>{if(KYP[k]){KY=Object.assign({},KY0,KYP[k][1]);kyP=k;kyPut();calcKY()}};
+LOADERS.measure=k=>{if(k==="tp5")ME.set("goal","tp5");else if(k==="tp7")ME.set("goal","_")};
+/* ================= PRACTICE ================= */
+function renderMCQ(){
+  $("#mcqs").innerHTML=MCQ.map((m,i)=>{const st=mcqState[i];return `<div class="card mcq"><div class="q"><span class="mono" style="color:var(--brass-ink)">Q${i+1}.</span> ${m[0]}</div><div class="opts">${m[1].map((o,j)=>{let cls="";if(st){if(j===m[2])cls="right";else if(j===st.pick)cls="wrong"}return `<button class="opt ${cls}" data-q="${i}" data-o="${j}" ${st?"disabled":""}><span class="l">${"abcd"[j]}</span><span>${o}</span></button>`}).join("")}</div>${st?`<p class="expl">${st.ok?"Correct.":"Answer: ("+"abcd"[m[2]]+")."} ${m[3]}</p>`:""}</div>`}).join("");
+  const right=Object.values(mcqState).filter(v=>v.ok).length;$("#mcq-score").textContent=right+" / "+MCQ.length;
+  $("#strip").innerHTML=MCQ.map((_,i)=>`<i class="${mcqState[i]?(mcqState[i].ok?"r":"w"):""}"></i>`).join("");updateProgress()}
+$("#mcqs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.q,j=+b.dataset.o;mcqState[i]={pick:j,ok:j===MCQ[i][2]};store.set("mcq",mcqState);renderMCQ()});
+$("#mcq-reset").onclick=()=>{mcqState={};store.set("mcq",mcqState);renderMCQ()};
+renderMCQ();
+let tpqAns=store.get("tpq",{});
+$("#tpq").innerHTML=TPQ.map((t,i)=>`<div class="card" style="display:grid;gap:10px"><p><span class="mono" style="color:var(--brass-ink)">TP${i+1}.</span> ${t[0]}</p><textarea id="tpq-${i}" placeholder="Your answer…">${esc(tpqAns[i]||"")}</textarea><div class="sec-actions"><button class="btn sm primary" data-fb="${i}">Get AI feedback</button><button class="btn sm ghost" data-hint="${i}">Hint</button></div><p class="expl" id="tpq-h-${i}" hidden>${t[1]}</p></div>`).join("");
+$("#tpq").addEventListener("input",e=>{const m=e.target.id.match(/^tpq-(\d+)$/);if(m){tpqAns[m[1]]=e.target.value;store.set("tpq",tpqAns)}});
+$("#tpq").addEventListener("click",e=>{const h=e.target.closest("[data-hint]");if(h){const p=$("#tpq-h-"+h.dataset.hint);p.hidden=!p.hidden;return}
+  const f=e.target.closest("[data-fb]");if(f){const i=+f.dataset.fb,a=$("#tpq-"+i).value.trim();
+   ask(a?`Give feedback on my answer to this chapter question. Score it out of 10, say what is strong, what is missing (link to the chapter's seven steps, KYCR dimensions, asset classes, allocation types and performance measures, citing steps and sections), and show a model answer outline.\n\nQuestion: ${TPQ[i][0]}\n\nMy answer: ${a}`:`Help me think through this question step by step without giving the full answer away: ${TPQ[i][0]}`)}});
+
+/* ================= AI LAYER ================= */
+let sample=null,aiState="pending";
+function setAI(s){aiState=s;$("#aiDot").className="dot"+(s==="on"?" on":s==="off"?" off":"");
+  $("#aiTxt").textContent=s==="on"?"AI tutor ready":s==="off"?"AI unavailable here · chapter-search mode":"Connecting AI tutor…"}
+(async()=>{try{if(window.claude&&window.claude.use){sample=await window.claude.use("sample")}}catch(e){sample=null}setAI(sample?"on":"off")})();
+setTimeout(()=>{if(aiState==="pending")setAI("off")},12000);
+const errCopy=c=>({not_granted:"The AI tutor wasn't allowed for this page. Chapter-search answers are shown instead.",rate_limited:"The AI tutor is busy. Wait a moment, then ask again.",cancelled:"Stopped."}[c]||"The AI tutor couldn't answer just now. Here is what the chapter says instead.");
+const MODES={explain:"Explain clearly, linking each answer to the seven-step process (KYCR, KYIA, financial planning, asset selection and allocation, performance measurement, revision and rebalancing, client reporting), and use a short client example where it helps. Use the reviewed wording of the chapter, and work any numbers step by step.",socratic:"Teach Socratically: give a small hint, then ask the student one guiding question at a time instead of giving the full answer straight away.",simple:"Explain for a complete beginner, in plain everyday language, avoiding jargon or defining it.",exam:"Answer exam-style: crisp numbered points, key terms in bold, under 150 words."};
+const RULES=()=>`You are the AI Learning Companion for Chapter 3, "Scientific Approach of Wealth Management", of the book "Wealth Management and Financial Planning Analytics". You tutor students and practising wealth managers.
+Rules:
+- Ground every answer in the CHAPTER NOTES below and name the section you draw on (e.g. "Step 4.2").
+- If a question goes beyond the chapter, say so briefly, then give careful general guidance labelled "Beyond the chapter".
+- Use ₹ and Indian digit grouping for any figures.
+- Keep answers focused (about 200 words unless asked for more). Use plain Markdown: **bold**, bullet lists, numbered lists. No tables, no headings.
+- This is education, not personalised financial advice.
+- Teaching style: ${MODES[$("input[name=mode]:checked").value]}
+
+CHAPTER NOTES:
+${KNOW}`;
+function md(t){
+  const lines=esc(t).split("\n");let out="",list=null;
+  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/^#{1,4}\s*/,"");
+  const close=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){let m;
+    if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${inline(m[1])}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${inline(m[1])}</li>`}
+    else if(l.trim()===""){close()}
+    else{close();out+=`<p>${inline(l)}</p>`}}
+  close();return out}
+function search(q){const words=q.toLowerCase().match(/[a-z₹0-9]{3,}/g)||[];const stop=new Set(["what","the","and","how","does","for","with","this","that","why","are","explain","about","chapter","from","which","when","should","can","you","me","my","is"]);
+  const ws=words.filter(w=>!stop.has(w));if(!ws.length)return[];
+  return CHUNKS.map(c=>{const t=c.t.toLowerCase(),tt=c.sec.title.toLowerCase();let s=0;ws.forEach(w=>{if(t.includes(w))s+=1;if(tt.includes(w))s+=2});return{...c,s}}).filter(c=>c.s>0).sort((a,b)=>b.s-a.s).slice(0,3)}
+function searchAnswer(q,note){const r=search(q);
+  return (note?`<p class="src">${esc(note)}</p>`:"")+(r.length?`<p><b>From the chapter:</b></p>`+r.map(c=>`<p>${esc(c.t)}<br><span class="src">§${c.sec.num} ${esc(c.sec.title)} · <a href="#learn" data-jump="${c.sec.id}">open section</a></span></p>`).join(""):`<p>I couldn't find that in Chapter 3. Try terms like “KYCR”, “asset”, “allocation”, “Sharpe”, “rebalancing” or “reporting”.</p>`)}
+let turns=store.get("turns",[]),ctl=null,busy=false;
+const log=$("#log");
+function bubble(role,html){const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function renderLog(){log.innerHTML="";bubble("sys",`<p><b>Welcome.</b> I'm your Chapter 3 tutor. Ask about any of the seven steps, an asset class, an allocation type or a performance measure, describe a client for a step-by-step view, or pick a suggestion. Use the <b>Explain</b> buttons in the chapter to send a section here.</p>`);
+  turns.forEach(t=>bubble(t.role==="user"?"me":"ai",t.role==="user"?`<p>${esc(t.content).replace(/\n/g,"<br>")}</p>`:md(t.content)))}
+renderLog();
+const SUGG=["What makes wealth management a science?","Walk me through the seven steps with an example client","Why does KYCR come before choosing assets?","How do capacity and willingness to take risk differ?","SAA vs TAA vs insured asset allocation","Why does TWROR differ from MWROR?","Did the TP7 portfolio fail?","Quiz me on the seven steps"];
+$("#suggest").innerHTML=SUGG.map(s=>`<button class="chip">${s}</button>`).join("");
+$("#suggest").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c)ask(c.textContent)});
+function ask(q){go("tutor");$("#q").value=q;send()}
+async function send(){
+  const q=$("#q").value.trim();if(!q||busy)return;$("#q").value="";
+  bubble("me",`<p>${esc(q).replace(/\n/g,"<br>")}</p>`);
+  if(!sample){bubble("ai",searchAnswer(q,"AI tutor isn't available in this view, so here are the closest passages from the chapter."));return}
+  busy=true;$("#send").disabled=true;$("#stop").hidden=false;
+  const b=bubble("ai",`<span class="thinking"><i></i><i></i><i></i></span>`);
+  const hist=turns.slice(-8);
+  const input=[{role:"user",content:RULES()+"\n\n---\nStudent: "+(hist.length?hist[0].content:q)},...hist.slice(1)];
+  if(hist.length)input.push({role:"user",content:q});
+  ctl=new AbortController();
+  try{
+    const {text}=await sample(input,{cache:false,signal:ctl.signal,onText:({text})=>{b.innerHTML=md(text);log.scrollTop=log.scrollHeight}});
+    b.innerHTML=md(text);
+    turns.push({role:"user",content:q},{role:"assistant",content:text});turns=turns.slice(-12);
+    if(turns[0]&&turns[0].role!=="user")turns.shift();
+    store.set("turns",turns);
+  }catch(e){
+    if(e&&e.code==="cancelled"&&e.text){b.innerHTML=md(e.text)+`<p class="src">Stopped.</p>`}
+    else{b.innerHTML=searchAnswer(q,errCopy(e&&e.code))}
+    if(e&&e.code==="not_granted"){sample=null;setAI("off")}
+  }finally{busy=false;$("#send").disabled=false;$("#stop").hidden=true}
+}
+$("#composer").addEventListener("submit",e=>{e.preventDefault();send()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("#stop").onclick=()=>ctl&&ctl.abort();
+$("#clear").onclick=()=>{turns=[];store.set("turns",turns);renderLog()};
+async function aiQuiz(sec){
+  const box=$("#ai-quiz");
+  if(!sample){box.innerHTML=`<div class="card"><p>AI-generated questions need the AI tutor, which isn't available in this view. The chapter MCQs below still work.</p></div>`;return}
+  box.innerHTML=`<div class="card"><span class="thinking"><i></i><i></i><i></i></span> Writing a fresh question${sec?` on §${sec.num} ${esc(sec.title)}`:""}…</div>`;
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const focus=sec?`Focus on section ${sec.num} "${sec.title}".`:"Pick any concept from the chapter, preferably an applied client scenario.";
+    const seed=Math.random().toString(36).slice(2,7);
+    const q=await sample.json(`Write ONE new multiple-choice question testing understanding of the chapter notes below. ${focus} Prefer applied scenarios about Indian clients and advisers. It must differ from the chapter's own MCQs. Variation seed: ${seed}.
+Return JSON only: {"question": string, "options": [4 strings], "answer": index 0-3, "explanation": string under 60 words citing the section number}.
+
+CHAPTER NOTES:
+${KNOW}`,{cache:false,modelTier:"quick"});
+    if(!q||!Array.isArray(q.options)||q.options.length<2)throw{code:"bad"};
+    box.innerHTML=`<div class="card mcq" style="border-color:var(--brass)"><span class="tag" style="justify-self:start">AI-generated${sec?" · §"+esc(sec.num):""}</span><div class="q">${esc(q.question)}</div><div class="opts">${q.options.map((o,j)=>`<button class="opt" data-ai="${j}"><span class="l">${"abcd"[j]}</span><span>${esc(o)}</span></button>`).join("")}</div><p class="expl" hidden id="ai-ex">${esc(q.explanation||"")}</p><div class="sec-actions"><button class="btn sm" id="ai-next">Another question</button></div></div>`;
+    $$("[data-ai]",box).forEach(b=>b.onclick=()=>{$$("[data-ai]",box).forEach((x,j)=>{x.disabled=true;if(j===+q.answer)x.classList.add("right");else if(x===b)x.classList.add("wrong")});$("#ai-ex").hidden=false});
+    $("#ai-next").onclick=()=>aiQuiz(sec);
+  }catch(e){box.innerHTML=`<div class="card"><p>${e&&e.code==="rate_limited"?"The AI is busy. Try again in a moment.":"Couldn't generate a question just now."} The chapter MCQs below are ready.</p></div>`;if(e&&e.code==="not_granted"){sample=null;setAI("off")}}
+}
+$("#mcq-new").onclick=()=>aiQuiz(null);
+
+/* ================= ROUTER ================= */
+const VIEWS=["overview","learn","kycr","assets","allocate","measure","practice","tutor"];
+function go(v){if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);show(v)}
+function show(v){if(!VIEWS.includes(v))v="overview";
+  VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);
+  $$("#navLinks a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $(`#navLinks a[data-v="${v}"]`)?.scrollIntoView({block:"nearest",inline:"center"});
+  if(TOOLS.includes(v)){visited.add(v);store.set("visited",[...visited])}
+  updateProgress();
+  const navTop=$(".nav").getBoundingClientRect().top+scrollY;if(scrollY>navTop)scrollTo({top:navTop});
+  if(v==="tutor")setTimeout(()=>log.scrollTop=log.scrollHeight,0)}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||"overview");
+
+/* ================= GUILLOCHÉ ================= */
+const cv=$("#guilloche"),cx=cv.getContext("2d");let W=0,H=0,ph=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function rose(x0,y0,R,r,d,col,lw,a,rot){cx.beginPath();const end=Math.PI*2*r/gcd(R,r)+0.01;for(let t=0;t<=end;t+=0.012){const x=(R-r)*Math.cos(t)+d*Math.cos((R-r)/r*t+rot),y=(R-r)*Math.sin(t)-d*Math.sin((R-r)/r*t+rot);t===0?cx.moveTo(x0+x*a,y0+y*a):cx.lineTo(x0+x*a,y0+y*a)}cx.strokeStyle=col;cx.lineWidth=lw;cx.stroke()}
+function draw(){cx.clearRect(0,0,W,H);const x0=W*(W<760?0.82:0.66),y0=H*0.5,s=Math.min(W,H*1.6)/520;
+  rose(x0,y0,102,30,60,"rgba(226,183,98,.28)",1,s*1.25,ph);
+  rose(x0,y0,86,26,58,"rgba(160,210,185,.18)",1,s*1.25,-ph*1.3);
+  rose(x0,y0,78,22,64,"rgba(226,183,98,.14)",.8,s*1.6,ph*.7);
+  for(let k=0;k<5;k++){cx.beginPath();for(let x=0;x<=W;x+=4){const y=H-18-k*7+Math.sin(x/38+ph*2+k)*4*Math.sin(x/170+k);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=`rgba(226,183,98,${.08+k*.025})`;cx.lineWidth=.8;cx.stroke()}}
+function loop(){ph+=0.0016;draw();if(!document.hidden)requestAnimationFrame(loop)}
+size();draw();addEventListener("resize",()=>{size();draw()});
+if(!still){requestAnimationFrame(loop);document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(loop)})}
+updateProgress();
+})();
+</script>
+
